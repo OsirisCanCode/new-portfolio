@@ -12,7 +12,6 @@ function cx(...parts: Array<string | undefined | false | null>): string {
 }
 
 export interface FlowSectionProps {
-  id?: string;
   className?: string;
   style?: React.CSSProperties;
   children: React.ReactNode;
@@ -20,16 +19,12 @@ export interface FlowSectionProps {
 }
 
 export const FlowSection: React.FC<FlowSectionProps> = ({
-  id,
   className,
   style = {},
   children,
   'aria-label': ariaLabel,
 }) => (
   <section
-    // Not a DOM id on purpose: a native #fragment jump would fight the GSAP
-    // pins. lib/scroll.ts resolves `data-section` and scrolls to it itself.
-    data-section={id}
     data-flow-section
     aria-label={ariaLabel}
     className={cx('relative min-h-screen w-full overflow-hidden', className)}
@@ -37,8 +32,7 @@ export const FlowSection: React.FC<FlowSectionProps> = ({
     <div
       data-flow-inner
       className={cx(
-        // On phones the section nav floats at the bottom; keep content clear of it.
-        'flow-art-container relative flex min-h-screen w-full flex-col justify-between gap-6 px-[4vw] pt-[clamp(2rem,8vw,4vw)] pb-[calc(4vw+5rem)] sm:pb-[4vw]',
+        'flow-art-container relative flex min-h-screen w-full flex-col justify-between gap-6 px-[4vw] pt-[clamp(2rem,8vw,4vw)] pb-[4vw]',
         'will-change-transform',
       )}
       style={{ transformOrigin: 'bottom left', ...style }}

@@ -3,12 +3,8 @@
 
 @custom-variant xs (@media (width >= 400px));
 
-@theme {
-  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --color-brand: #FD5201;
-  --color-ink: #0a0a0a;
-  --color-paper: #F5F0E6;
-  --color-cobalt: #1A3DE8;
+:root {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Responsive base overrides */
@@ -16,58 +12,6 @@
   box-sizing: border-box;
 }
 
-html {
-  background: #0a0a0a;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  scrollbar-color: #FD5201 #0a0a0a;
-  caret-color: #FD5201;
-}
-
-body {
-  font-feature-settings: 'ss01', 'cv11';
-}
-
 img {
   max-width: 100%;
-}
-
-::selection {
-  background: #FD5201;
-  color: #0a0a0a;
-}
-
-:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-
-a {
-  text-underline-offset: 0.2em;
-}
-
-h1, h2, h3 {
-  text-wrap: balance;
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #0a0a0a;
-}
-::-webkit-scrollbar-thumb {
-  background: #FD5201;
-  border: 2px solid #0a0a0a;
-  border-radius: 99px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
 }

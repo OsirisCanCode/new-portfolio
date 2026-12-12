@@ -8,19 +8,8 @@ import {
   Monitor,
   X,
   Eye,
-  ArrowUp,
-  ArrowDown,
-  Copy,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  ArrowUpRight,
 } from 'lucide-react';
-import heroImg from '../assets/hero.webp';
-import portfolioPreview from '../assets/portfolio-preview.webp';
-import SkillsSection from './SkillsSection';
-import SiteNav from './SiteNav';
-import { scrollToSection } from '../lib/scroll';
+import heroImg from '../assets/hero.png';
 
 const GithubIcon = ({ size = 24 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -45,11 +34,9 @@ const projects = [
     title: 'Portfolio Website',
     description:
       'A fast, recruiter-focused portfolio that turns identity, proof, and potential into a scannable story.',
-    tech: ['React', 'TypeScript', 'Vite', 'Tailwind', 'GSAP'],
-    github: 'https://github.com/ronitmexson2924/new-portfolio',
+    tech: ['React', 'Vite', 'Tailwind', 'Framer Motion', 'GSAP'],
+    github: 'https://github.com/ronitmexson2924/ronit-mexson',
     live: 'https://ronitmesxon.xyz',
-    // This site can't usefully iframe itself, so it gets a screenshot.
-    preview: portfolioPreview,
     accent: '#FD5201',
   },
   {
@@ -109,31 +96,21 @@ interface Cert {
 }
 
 const certifications: Cert[] = [
-  { id: 4,  title: 'AI For Everyone',                                    issuer: 'DeepLearning.AI', date: '2025', icon: BrainCircuit, file: '/certificates/ai-for-everyone.webp'        },
-  { id: 5,  title: 'Intro to Git and GitHub',                            issuer: 'Google',          date: '2024', icon: Code2,        file: '/certificates/intro-to-git-and-github.webp' },
-  { id: 6,  title: 'Using Python to Interact with the Operating System', issuer: 'Google',          date: '2024', icon: Code2,        file: '/certificates/python-to-interact-with-os.webp' },
-  { id: 7,  title: 'Intro to Front-End Development',                     issuer: 'Meta',            date: '2024', icon: Monitor,      file: '/certificates/intro-to-front-end.webp'      },
-  { id: 8,  title: 'Databases and SQL for Data Science with Python',     issuer: 'IBM',             date: '2024', icon: Code2,        file: '/certificates/databases-sql.webp'           },
-  { id: 9,  title: 'Generative AI: Prompt Engineering Basics',           issuer: 'IBM',             date: '2025', icon: BrainCircuit, file: '/certificates/prompt-eng-basics.webp'       },
-  { id: 10, title: 'Generative AI: Introduction and Applications',       issuer: 'IBM',             date: '2025', icon: BrainCircuit, file: '/certificates/gen-ai-basics.webp'           },
-  { id: 11, title: 'Introduction to Artificial Intelligence (AI)',         issuer: 'IBM',             date: '2025', icon: BrainCircuit, file: '/certificates/intro-to-gen-ai.webp'         },
-  { id: 12, title: 'Deep Learning & Neural Networks',                    issuer: 'IBM',             date: '2025', icon: BrainCircuit, file: '/certificates/dl-basics.webp'               },
-  { id: 13, title: 'Machine Learning in Python',                         issuer: 'IBM',             date: '2025', icon: BrainCircuit, file: '/certificates/ml-basics.webp'               },
-  { id: 14, title: 'C Programming Bootcamp',                             issuer: 'Udemy',           date: '2025', icon: Code2,        file: '/certificates/c-programming.webp'            },
+  { id: 4,  title: 'AI For Everyone',                                    issuer: 'DeepLearning.AI', date: '2025', icon: BrainCircuit, file: '/certificates/ai-for-everyone.png'        },
+  { id: 5,  title: 'Intro to Git and GitHub',                            issuer: 'Google',          date: '2024', icon: Code2,        file: '/certificates/intro-to-git-and-github.png' },
+  { id: 6,  title: 'Using Python to Interact with the Operating System', issuer: 'Google',          date: '2024', icon: Code2,        file: '/certificates/python-to-interact-with-os.png' },
+  { id: 7,  title: 'Intro to Front-End Development',                     issuer: 'Meta',            date: '2024', icon: Monitor,      file: '/certificates/intro-to-front-end.png'      },
+  { id: 8,  title: 'Databases and SQL for Data Science with Python',     issuer: 'IBM',             date: '2024', icon: Code2,        file: '/certificates/databases-sql.png'           },
+  { id: 9,  title: 'Generative AI: Prompt Engineering Basics',           issuer: 'IBM',             date: '2025', icon: BrainCircuit, file: '/certificates/prompt-eng-basics.png'       },
+  { id: 10, title: 'Generative AI: Introduction and Applications',       issuer: 'IBM',             date: '2025', icon: BrainCircuit, file: '/certificates/gen-ai-basics.png'           },
+  { id: 11, title: 'Introduction to Artificial Intelligence(AI)',         issuer: 'IBM',             date: '2025', icon: BrainCircuit, file: '/certificates/intro-to-gen-ai.png'         },
+  { id: 12, title: 'Deep Learning & Neural Networks',                    issuer: 'IBM',             date: '2025', icon: BrainCircuit, file: '/certificates/dl-basics.png'               },
+  { id: 13, title: 'Machine Learning in Python',                         issuer: 'IBM',             date: '2025', icon: BrainCircuit, file: '/certificates/ml-basics.png'               },
+  { id: 14, title: 'C Programming Bootcamp',                             issuer: 'Udemy',           date: '2025', icon: Code2,        file: '/certificates/c-programming.png'            },
 ];
 
-const ISSUER_COLOR: Record<string, string> = {
-  'DeepLearning.AI': '#fb923c',
-  Google:            '#60a5fa',
-  Meta:              '#818cf8',
-  IBM:               '#34d399',
-  Udemy:             '#a78bfa',
-};
-
-const EMAIL = 'workwithronit.25@gmail.com';
-
 const socials = [
-  { label: 'Email', href: `mailto:${EMAIL}`, displayHref: EMAIL, Icon: Mail },
+  { label: 'Email', href: 'mailto:workwithronit.25@gmail.com', displayHref: 'workwithronit.25@gmail.com', Icon: Mail },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ronit-mexson/', displayHref: 'linkedin.com/in/ronit-mexson', Icon: LinkedinIcon },
   { label: 'GitHub', href: 'https://github.com/ronitmexson2924', displayHref: 'github.com/ronitmexson2924', Icon: GithubIcon },
 ];
@@ -145,87 +122,19 @@ const socials = [
 export default function Portfolio() {
   const [activeProject, setActiveProject] = useState(0);
   const [previewCert, setPreviewCert] = useState<Cert | null>(null);
-  const [heroImgFailed, setHeroImgFailed] = useState(false);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const modalCloseRef = useRef<HTMLButtonElement>(null);
-  const lastFocusRef = useRef<HTMLElement | null>(null);
+  const [skillsVisible, setSkillsVisible] = useState(false);
+  const skillsGridRef = useRef<HTMLDivElement>(null);
 
-  const isModalOpen = previewCert !== null;
-
-  const [copied, setCopied] = useState(false);
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = `mailto:${EMAIL}`;
-    }
-  };
-
-  // Render the live preview once (desktop column OR mobile inline) so the
-  // project iframe never loads twice.
-  const [isWide, setIsWide] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia('(min-width: 640px)').matches : true,
-  );
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 640px)');
-    const update = () => setIsWide(mq.matches);
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
+    const el = skillsGridRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setSkillsVisible(true); },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
-
-  const stepCert = (dir: 1 | -1) =>
-    setPreviewCert((cur) => {
-      if (!cur) return cur;
-      const idx = certifications.findIndex((c) => c.id === cur.id);
-      return certifications[(idx + dir + certifications.length) % certifications.length];
-    });
-
-  const openCert = (cert: Cert, trigger: HTMLElement) => {
-    lastFocusRef.current = trigger;
-    setPreviewCert(cert);
-  };
-
-  const closeCert = () => {
-    setPreviewCert(null);
-    lastFocusRef.current?.focus();
-  };
-
-  // Certificate modal: keyboard control, scroll lock, focus management.
-  useEffect(() => {
-    if (!isModalOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    modalCloseRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setPreviewCert(null);
-        lastFocusRef.current?.focus();
-      } else if (e.key === 'ArrowRight') stepCert(1);
-      else if (e.key === 'ArrowLeft') stepCert(-1);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [isModalOpen]);
-
-  // Project tabs: arrow-key navigation per the WAI-ARIA tabs pattern.
-  const onTabKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
-    if (!keys.includes(e.key)) return;
-    e.preventDefault();
-    const last = projects.length - 1;
-    const next =
-      e.key === 'Home' ? 0
-      : e.key === 'End' ? last
-      : e.key === 'ArrowRight' ? (activeProject === last ? 0 : activeProject + 1)
-      : (activeProject === 0 ? last : activeProject - 1);
-    setActiveProject(next);
-    tabRefs.current[next]?.focus();
-  };
 
   const proj = projects[activeProject];
 
@@ -268,7 +177,7 @@ export default function Portfolio() {
           <span
             style={{
               fontSize:      9,
-              color:         'rgba(255,255,255,0.62)',
+              color:         'rgba(255,255,255,0.4)',
               overflow:      'hidden',
               textOverflow:  'ellipsis',
               whiteSpace:    'nowrap',
@@ -284,30 +193,15 @@ export default function Portfolio() {
             target="_blank"
             rel="noopener noreferrer"
             title="Open in new tab"
-            aria-label={`Open ${proj.title} in a new tab`}
-            className="hover:text-white transition-colors"
-            style={{ color: 'rgba(255,255,255,0.6)', flexShrink: 0, display: 'flex', alignItems: 'center' }}
+            style={{ color: 'rgba(255,255,255,0.35)', flexShrink: 0, display: 'flex', alignItems: 'center' }}
           >
-            <ExternalLink size={11} aria-hidden="true" />
+            <ExternalLink size={11} />
           </a>
         )}
       </div>
 
       {/* Preview viewport — fills remaining square height */}
-      {'preview' in proj && proj.preview ? (
-        <div style={{ flex: 1, position: 'relative', overflow: 'hidden', background: '#0d0d0d' }}>
-          <img
-            src={proj.preview}
-            alt={`Screenshot of ${proj.title}`}
-            width={760}
-            height={760}
-            loading="lazy"
-            decoding="async"
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top left' }}
-          />
-          <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 28, background: 'linear-gradient(to top, #111, transparent)', pointerEvents: 'none' }} />
-        </div>
-      ) : proj.live !== '#' ? (
+      {proj.live !== '#' ? (
         <div style={{ flex: 1, position: 'relative', overflow: 'hidden', background: '#0d0d0d' }}>
           {/*
             The iframe is 200% × 200% of the container, then scaled 0.5 via
@@ -320,8 +214,6 @@ export default function Portfolio() {
             src={proj.live}
             title={`Preview — ${proj.title}`}
             loading="lazy"
-            tabIndex={-1}
-            aria-hidden="true"
             style={{
               position:        'absolute',
               top:              0,
@@ -379,132 +271,107 @@ export default function Portfolio() {
     <>
       <style>{`
         @keyframes projectEnter {
-          from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
-          to   { opacity: 1; transform: translateY(0px); filter: blur(0); }
-        }
-        @keyframes fadeIn {
-          from { opacity: 0; }
-          to   { opacity: 1; }
-        }
-        @keyframes dialogIn {
-          from { opacity: 0; transform: translateY(16px) scale(0.98); }
-          to   { opacity: 1; transform: translateY(0) scale(1); }
+          from { opacity: 0; transform: translateY(8px); }
+          to   { opacity: 1; transform: translateY(0px); }
         }
       `}</style>
-      <SiteNav />
       <FlowArt aria-label="Ronit Mexson — Portfolio">
 
         {/* ══════════════════════════════════════
-            01 — HERO
+            01 — HERO  (unchanged)
         ══════════════════════════════════════ */}
         <FlowSection
-          id="about"
           aria-label="Hero — About Ronit Mexson"
           style={{ backgroundColor: '#FD5201', color: '#fff' }}
         >
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#1a0800]">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-white">
             01 — About
           </p>
 
-          <hr className="border-0 border-t border-black/15" />
+          <hr className="border-0 border-t border-white/10" />
 
           <div className="flex flex-col-reverse items-center gap-8 sm:flex-row sm:items-center sm:justify-between sm:gap-[4vw]">
-            <div className="flex flex-col gap-6 w-full sm:max-w-[58%]">
+            <div className="flex flex-col gap-5 w-full sm:max-w-[55%]">
               <div>
-                <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[#1a0800] mb-4">
+                <p className="text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase text-white mb-3">
                   MERN Stack Developer &amp; AI Enthusiast
                 </p>
                 <h1
-                  className="font-extrabold leading-[0.86] uppercase tracking-[-0.035em] text-[17vw] sm:text-[clamp(3rem,10vw,9.5rem)]"
-                  style={{ wordBreak: 'break-word' }}
+                  className="font-bold leading-[0.88] uppercase tracking-tight"
+                  style={{ fontSize: 'clamp(2.5rem, 10vw, 10rem)', wordBreak: 'break-word' }}
                 >
                   Ronit<br />Mexson
                 </h1>
               </div>
 
               <p
-                className="leading-relaxed font-semibold text-[#1a0800]"
-                style={{ fontSize: 'clamp(1rem, 1.35vw, 1.2rem)', maxWidth: '46ch' }}
+                className="leading-relaxed font-semibold text-white"
+                style={{ fontSize: 'clamp(0.875rem, 1.3vw, 1.1rem)', maxWidth: '44ch' }}
               >
                 CS student passionate about building production-grade software — from intelligent AI
                 systems to scalable web platforms. Turning complex problems into elegant, working
                 solutions.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="grid w-full grid-cols-1 gap-3 sm:flex sm:w-auto">
+              <div className="flex flex-wrap gap-3">
                 <a
-                  href={`mailto:${EMAIL}`}
-                  className="inline-flex items-center justify-center gap-2 bg-[#0a0a0a] text-white text-xs font-bold uppercase tracking-widest px-6 py-3.5 hover:bg-black/80 transition-colors focus-visible:outline-[#0a0a0a]"
+                  href="mailto:workwithronit.25@gmail.com"
+                  className="inline-flex items-center justify-center gap-2 bg-white text-black text-xs font-bold uppercase tracking-widest px-6 py-3 hover:bg-gray-100 transition-colors w-full sm:w-auto"
                 >
-                  <Mail size={14} aria-hidden="true" /> Get in Touch
+                  Get in Touch →
                 </a>
-                <a
-                  href="#projects"
-                  onClick={(e) => { e.preventDefault(); scrollToSection('projects'); }}
-                  className="group inline-flex items-center justify-center gap-2 border border-[#1a0800]/40 text-[#1a0800] text-xs font-bold uppercase tracking-widest px-6 py-3.5 hover:bg-[#1a0800] hover:text-[#FD5201] hover:border-[#1a0800] transition-colors focus-visible:outline-[#0a0a0a]"
-                >
-                  View Projects
-                  <ArrowDown size={14} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-y-0.5" />
-                </a>
-                </div>
-                <div className="-ml-3 flex items-center gap-1 sm:ml-1">
-                  {socials.filter((s) => s.label !== 'Email').map(({ label, href, Icon }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      className="flex h-11 w-11 items-center justify-center text-[#1a0800] hover:bg-[#1a0800] hover:text-[#FD5201] transition-colors focus-visible:outline-[#0a0a0a]"
-                    >
-                      <Icon size={18} />
-                    </a>
-                  ))}
-                </div>
               </div>
             </div>
 
             <div
               className="relative shrink-0 group self-center hidden xs:block"
-              style={{ width: 'clamp(140px, 22vw, 300px)' }}
+              style={{ width: 'clamp(120px, 22vw, 300px)' }}
             >
+              <div
+                className="absolute pointer-events-none transition-all duration-700 opacity-60 group-hover:opacity-100 group-hover:scale-110"
+                style={{
+                  inset: '-32px',
+                  background: 'radial-gradient(circle at 50% 50%, rgba(253,82,1,0.4) 0%, transparent 65%)',
+                  filter: 'blur(24px)',
+                  zIndex: 0,
+                }}
+              />
               <div
                 className="absolute pointer-events-none transition-transform duration-500 group-hover:rotate-3 group-hover:translate-x-1 group-hover:-translate-y-1"
                 style={{
                   inset: '-8px 8px 8px -8px',
-                  border: '1px solid rgba(26,8,0,0.25)',
+                  border: '1px solid rgba(255,255,255,0.15)',
                   borderRadius: '16px',
                   zIndex: 0,
                 }}
               />
               <div
-                className="relative overflow-hidden transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_28px_56px_rgba(60,15,0,0.45)]"
+                className="relative overflow-hidden transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_24px_48px_rgba(0,0,0,0.6)]"
                 style={{
                   aspectRatio: '3/4',
                   border: '1px solid rgba(255,255,255,0.25)',
                   borderRadius: '16px',
-                  boxShadow: '0 18px 40px rgba(60,15,0,0.35), 0 4px 12px rgba(60,15,0,0.25)',
+                  boxShadow: '0 12px 32px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2)',
                   zIndex: 1,
-                  background: '#2a2a2a',
                 }}
               >
-                {heroImgFailed ? (
-                  <div className="flex h-full w-full items-center justify-center">
-                    <span className="font-bold tracking-tight text-white/25" style={{ fontSize: 'clamp(2rem,6vw,5rem)' }}>RM</span>
-                  </div>
-                ) : (
-                  <img
-                    src={heroImg}
-                    alt="Ronit's sneakers on a concrete floor, shot from above"
-                    width={960}
-                    height={1280}
-                    fetchPriority="high"
-                    decoding="async"
-                    className="block w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
-                    onError={() => setHeroImgFailed(true)}
-                  />
-                )}
+                <img
+                  src={heroImg}
+                  alt="Ronit Mexson"
+                  className="w-full h-full object-cover object-center"
+                  style={{ display: 'block' }}
+                  onError={(e) => {
+                    const el = e.currentTarget as HTMLImageElement;
+                    el.style.display = 'none';
+                    const p = el.parentElement;
+                    if (p) {
+                      p.style.cssText +=
+                        'display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.04)';
+                      p.innerHTML =
+                        '<span style="font-size:clamp(2rem,6vw,5rem);font-weight:700;color:rgba(255,255,255,.15);letter-spacing:-.02em">RM</span>';
+                    }
+                  }}
+                />
                 <div
                   className="absolute inset-0 pointer-events-none"
                   style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.15) 40%, transparent 65%)' }}
@@ -521,15 +388,16 @@ export default function Portfolio() {
                 ))}
                 <div className="absolute bottom-3.5 left-0 right-0 flex justify-center pointer-events-none">
                   <div
-                    className="flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5"
+                    className="flex items-center gap-1.5 px-3 py-1.5 transition-all duration-300 group-hover:bg-white/10"
                     style={{
-                      background: 'rgba(0,0,0,0.7)',
+                      background: 'rgba(0,0,0,0.55)',
+                      backdropFilter: 'blur(12px)',
                       border: '1px solid rgba(255,255,255,0.15)',
                       borderRadius: '99px',
                     }}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse shrink-0" />
-                    <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-white/85">
+                    <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/80">
                       Full time Human Being
                     </span>
                   </div>
@@ -538,20 +406,20 @@ export default function Portfolio() {
             </div>
           </div>
 
-          <hr className="border-0 border-t border-black/15" />
+          <hr className="border-0 border-t border-white/10" />
 
-          <dl className="m-0 grid grid-cols-3 gap-x-[6vw] gap-y-4 sm:flex sm:flex-wrap sm:gap-[5vw]">
+          <div className="grid grid-cols-2 gap-x-[6vw] gap-y-4 sm:flex sm:flex-wrap sm:gap-[4vw]">
             {[
-              { val: `${projects.length}+`, lbl: 'Projects' },
-              { val: `${certifications.length}+`, lbl: 'Certifications' },
+              { val: '5+', lbl: 'Projects' },
+              { val: '11+', lbl: 'Certifications' },
               { val: '2028', lbl: 'Graduating' },
             ].map(({ val, lbl }) => (
-              <div key={lbl} className="flex flex-col-reverse">
-                <dt className="text-[10px] sm:text-[11px] uppercase tracking-widest font-bold text-[#1a0800] mt-1.5">{lbl}</dt>
-                <dd className="m-0 font-extrabold leading-none tracking-tight tabular-nums" style={{ fontSize: 'clamp(1.75rem, 3.5vw, 3rem)' }}>{val}</dd>
+              <div key={lbl}>
+                <p className="font-bold leading-none" style={{ fontSize: 'clamp(1.5rem, 3.5vw, 3rem)' }}>{val}</p>
+                <p className="text-[10px] uppercase tracking-widest font-bold text-white mt-1">{lbl}</p>
               </div>
             ))}
-          </dl>
+          </div>
         </FlowSection>
 
         {/* ══════════════════════════════════════
@@ -562,39 +430,27 @@ export default function Portfolio() {
                             preview → CTAs
         ══════════════════════════════════════ */}
         <FlowSection
-          id="projects"
           aria-label="Projects"
           style={{ backgroundColor: '#000', color: '#fff' }}
         >
           <div className="flex flex-col justify-between h-full flex-1 w-full gap-8 py-[2vh] sm:py-[4vh]">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/70">02 — Projects</p>
+            <p className="text-base sm:text-xl lg:text-2xl font-bold uppercase tracking-[0.2em] text-white">02 — Projects</p>
 
             <hr className="border-0 border-t border-white/10" />
 
             {/* Tab bar */}
-            <div
-              role="tablist"
-              aria-label="Projects"
-              onKeyDown={onTabKeyDown}
-              className="flex border-b border-white/10 overflow-x-auto [scrollbar-width:none] [mask-image:linear-gradient(to_right,#000_85%,transparent)] sm:[mask-image:none]"
-            >
+            <div className="flex border-b border-white/10 overflow-x-auto">
             {projects.map((p, i) => (
               <button
                 key={p.id}
-                ref={(el) => { tabRefs.current[i] = el; }}
-                id={`project-tab-${p.id}`}
-                role="tab"
-                aria-selected={activeProject === i}
-                aria-controls="project-panel"
-                tabIndex={activeProject === i ? 0 : -1}
                 onClick={() => setActiveProject(i)}
                 style={activeProject === i ? { borderBottomColor: p.accent } : {}}
                 className={[
-                  'px-4 first:pl-0 sm:px-[2vw] sm:first:pl-0 py-4 text-sm sm:text-base lg:text-lg font-bold uppercase tracking-[0.14em] whitespace-nowrap',
-                  'border-b-2 -mb-px transition-colors duration-200 focus-visible:-outline-offset-2',
+                  'px-[2.5vw] py-4 text-base sm:text-xl lg:text-2xl font-bold uppercase tracking-widest whitespace-nowrap',
+                  'border-b-2 -mb-px transition-all duration-200',
                   activeProject === i
                     ? 'text-white'
-                    : 'border-transparent text-white/50 hover:text-white/85',
+                    : 'border-transparent text-white/30 hover:text-white/70',
                 ].join(' ')}
               >
                 {p.shortTitle}
@@ -603,14 +459,7 @@ export default function Portfolio() {
           </div>
 
           {/* ── Main row: content left, preview right ───────────────────── */}
-          <div
-            key={proj.id}
-            id="project-panel"
-            role="tabpanel"
-            aria-labelledby={`project-tab-${proj.id}`}
-            className="flex flex-col sm:flex-row sm:items-start sm:gap-8 lg:gap-12"
-            style={{ animation: 'projectEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both' }}
-          >
+          <div className="flex flex-col sm:flex-row sm:items-start sm:gap-8 lg:gap-12">
 
             {/* Left column — grows to fill available width */}
             <div className="flex flex-col gap-5 flex-1 min-w-0">
@@ -622,13 +471,13 @@ export default function Portfolio() {
                     className="w-2.5 h-2.5 shrink-0"
                     style={{ backgroundColor: proj.accent }}
                   />
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/60 tabular-nums">
-                    {String(proj.id).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+                  <p className="text-sm sm:text-base lg:text-xl font-bold uppercase tracking-widest text-white/50">
+                    0{proj.id} — Project
                   </p>
                 </div>
                 <h2
                   className="font-bold leading-[0.88] uppercase tracking-tight"
-                  style={{ fontSize: 'clamp(2.75rem, 7.5vw, 8rem)', wordBreak: 'break-word', lineHeight: '0.9' }}
+                  style={{ fontSize: 'clamp(3rem, 10vw, 12rem)', wordBreak: 'break-word', lineHeight: '0.9' }}
                 >
                   {proj.title}
                 </h2>
@@ -637,7 +486,7 @@ export default function Portfolio() {
               {/* Description */}
               <p
                 className="leading-relaxed text-white/70"
-                style={{ fontSize: 'clamp(1.05rem, 1.5vw, 1.4rem)', maxWidth: '52ch', lineHeight: '1.6' }}
+                style={{ fontSize: 'clamp(1.2rem, 2vw, 1.8rem)', maxWidth: '55ch', lineHeight: '1.6' }}
               >
                 {proj.description}
               </p>
@@ -647,7 +496,7 @@ export default function Portfolio() {
                 {proj.tech.map((t) => (
                   <span
                     key={t}
-                    className="text-[11px] sm:text-xs font-bold uppercase tracking-widest px-3 py-1.5 border border-white/20 text-white/80"
+                    className="text-sm sm:text-base lg:text-lg font-bold uppercase tracking-widest px-4 py-2 border border-white/20 text-white/80"
                     style={{ background: 'rgba(255,255,255,0.06)' }}
                   >
                     {t}
@@ -656,13 +505,12 @@ export default function Portfolio() {
               </div>
 
               {/* ── Mobile-only squared preview (below tech tags) ────────── */}
-              {!isWide && (
-                <div style={{ maxWidth: 320 }}>
-                  <div style={{ ...squareBoxStyle, boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }}>
-                    {previewWindowInner}
-                  </div>
+              {/* Hidden on sm+ because desktop shows it in the right column  */}
+              <div className="sm:hidden" style={{ maxWidth: 300 }}>
+                <div style={{ ...squareBoxStyle, boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }}>
+                  {previewWindowInner}
                 </div>
-              )}
+              </div>
 
               {/* CTA links */}
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -670,55 +518,250 @@ export default function Portfolio() {
                   href={proj.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-white text-black text-xs font-bold uppercase tracking-widest px-6 py-3.5 hover:bg-white/85 transition-colors w-full sm:w-auto focus-visible:outline-white"
+                  className="inline-flex items-center justify-center gap-3 bg-white text-black text-base sm:text-lg lg:text-xl font-bold uppercase tracking-widest px-8 py-4 hover:bg-gray-200 transition-colors w-full sm:w-auto"
                 >
-                  <ExternalLink size={14} aria-hidden="true" /> Live Demo
-                  <span className="sr-only">: {proj.title} (opens in a new tab)</span>
+                  <ExternalLink size={14} /> Live Demo
                 </a>
                 <a
                   href={proj.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 border border-white/30 text-white text-xs font-bold uppercase tracking-widest px-6 py-3.5 hover:bg-white/10 hover:border-white/60 transition-colors w-full sm:w-auto focus-visible:outline-white"
+                  className="inline-flex items-center justify-center gap-3 border border-white/30 text-white text-base sm:text-lg lg:text-xl font-bold uppercase tracking-widest px-8 py-4 hover:bg-white/10 hover:border-white/60 transition-colors w-full sm:w-auto"
                 >
                   <GithubIcon size={14} /> Code
-                  <span className="sr-only">: {proj.title} on GitHub (opens in a new tab)</span>
                 </a>
               </div>
             </div>
 
             {/* ── Desktop / tablet squared preview (right column) ─────────── */}
-            {isWide && (
-              <div
-                className="shrink-0 self-start"
-                style={{ width: 'clamp(220px, 26vw, 380px)' }}
-              >
-                <div style={squareBoxStyle}>
-                  {previewWindowInner}
-                </div>
+            {/* Hidden on mobile; the inline version above handles that case    */}
+            <div
+              className="hidden sm:block shrink-0 self-start"
+              style={{ width: 'clamp(190px, 21vw, 260px)' }}
+            >
+              <div style={squareBoxStyle}>
+                {previewWindowInner}
               </div>
-            )}
+            </div>
 
           </div>
           </div>
         </FlowSection>
 
         {/* ══════════════════════════════════════
-            03 — SKILLS  (see SkillsSection.tsx)
+            03 — SKILLS  (5-column vertical layout)
         ══════════════════════════════════════ */}
         <FlowSection
-          id="skills"
           aria-label="Skills"
           style={{ backgroundColor: '#F5F0E6', color: '#1a1a1a' }}
         >
-          <SkillsSection />
+          <style>{`
+            /* Bar animation: starts at 0, triggers when .skills-revealed is added to the grid */
+            .sk-bar-fill {
+              width: 0 !important;
+              transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .skills-revealed .sk-bar-fill { width: var(--bw) !important; }
+            /* Subtle row hover */
+            .sk-row:hover .sk-name { opacity: 1; }
+            .sk-row:hover .sk-bar-fill { opacity: 0.85; }
+          `}</style>
+
+          {/* ── HEADER ROW ───────────────────────────────────────────── */}
+          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap', paddingBottom: 16, borderBottom: '0.5px solid rgba(0,0,0,0.12)' }}>
+            {/* Left */}
+            <div>
+              <p style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.18em', color: 'rgba(0,0,0,0.38)', marginBottom: 6 }}>
+                03 — SKILLS
+              </p>
+              <h2 style={{ fontSize: 'clamp(2.5rem, 7vw, 8rem)', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 0.88, textTransform: 'uppercase', margin: 0 }}>
+                WHAT I <span style={{ opacity: 0.25 }}>KNOW</span>
+              </h2>
+            </div>
+            {/* Right */}
+            <div style={{ textAlign: 'right' }}>
+              <p style={{ fontSize: 26, fontWeight: 500, lineHeight: 1, letterSpacing: '-0.02em', margin: '0 0 4px' }}>30+</p>
+              <p style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.14em', color: 'rgba(0,0,0,0.38)', margin: 0 }}>
+                TOOLS &amp; TECHNOLOGIES
+              </p>
+            </div>
+          </div>
+
+          {/* ── 5-COLUMN GRID ────────────────────────────────────────── */}
+          {(() => {
+            const cols = [
+              {
+                key: 'Languages',
+                dot: '#7F77DD',
+                fill: '#7F77DD',
+                skills: [
+                  { name: 'JavaScript',  label: 'Expert',       pct: 95 },
+                  { name: 'TypeScript',  label: 'Expert',       pct: 90 },
+                  { name: 'Python',      label: 'Advanced',     pct: 85 },
+                  { name: 'Java',        label: 'Advanced',     pct: 75 },
+                  { name: 'C',           label: 'Intermediate', pct: 65 },
+                  { name: 'C++',         label: 'Intermediate', pct: 60 },
+                ],
+              },
+              {
+                key: 'Frontend',
+                dot: '#D85A30',
+                fill: '#D85A30',
+                skills: [
+                  { name: 'React',        label: 'Expert',   pct: 95 },
+                  { name: 'HTML5',        label: 'Expert',   pct: 95 },
+                  { name: 'CSS3',         label: 'Expert',   pct: 90 },
+                  { name: 'Tailwind CSS', label: 'Advanced', pct: 85 },
+                  { name: 'Bootstrap',    label: 'Advanced', pct: 80 },
+                ],
+              },
+              {
+                key: 'Backend',
+                dot: '#1D9E75',
+                fill: '#1D9E75',
+                skills: [
+                  { name: 'Node.js',     label: 'Expert',       pct: 90 },
+                  { name: 'Express.js',  label: 'Expert',       pct: 90 },
+                  { name: 'MongoDB',     label: 'Advanced',     pct: 80 },
+                  { name: 'PostgreSQL',  label: 'Advanced',     pct: 78 },
+                  { name: 'MySQL',       label: 'Intermediate', pct: 70 },
+                ],
+              },
+              {
+                key: 'AI / ML',
+                dot: '#378ADD',
+                fill: '#378ADD',
+                skills: [
+                  { name: 'TensorFlow',   label: 'Advanced',     pct: 80 },
+                  { name: 'PyTorch',      label: 'Advanced',     pct: 78 },
+                  { name: 'Scikit-learn', label: 'Advanced',     pct: 82 },
+                  { name: 'Keras',        label: 'Intermediate', pct: 65 },
+                ],
+              },
+              {
+                key: 'DevOps',
+                dot: '#E85D24',
+                fill: '#E85D24',
+                skills: [
+                  { name: 'Docker',     label: 'Beginner', pct: 9  },
+                  { name: 'Kubernetes', label: 'Beginner', pct: 8  },
+                  { name: 'AWS',        label: 'Beginner', pct: 10 },
+                  { name: 'GCP',        label: 'Beginner', pct: 10 },
+                  { name: 'Linux',      label: 'Advanced', pct: 85 },
+                  { name: 'Git',        label: 'Expert',   pct: 95 },
+                  { name: 'GitHub',     label: 'Expert',   pct: 95 },
+                ],
+              },
+            ];
+
+            return (
+              <div
+                ref={skillsGridRef}
+                className={skillsVisible ? 'skills-revealed' : ''}
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(5, 1fr)',
+                  gap: 1,
+                  background: 'rgba(0,0,0,0.10)',
+                  borderRadius: 0,
+                  overflow: 'hidden',
+                  margin: '0 -32px',
+                }}
+              >
+                {cols.map((col, ci) => (
+                  <div
+                    key={col.key}
+                    style={{
+                      background: '#F5F0E6',
+                      display: 'flex',
+                      flexDirection: 'column',
+                    }}
+                  >
+                    {/* Column header */}
+                    <div style={{ padding: '14px 16px 12px', borderBottom: '0.5px solid rgba(0,0,0,0.10)' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 5 }}>
+                        <span style={{ width: 7, height: 7, borderRadius: '50%', background: col.dot, flexShrink: 0, display: 'inline-block' }} />
+                        <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em', color: 'rgba(0,0,0,0.7)' }}>
+                          {col.key}
+                        </span>
+                      </div>
+                      <p style={{ fontSize: 10, color: 'rgba(0,0,0,0.35)', margin: 0, paddingLeft: 14 }}>
+                        {col.skills.length} skills
+                      </p>
+                    </div>
+
+                    {/* Skill rows */}
+                    <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+                      {col.skills.map((skill, si) => (
+                        <div
+                          key={skill.name}
+                          className="sk-row"
+                          style={{
+                            padding: '10px 16px 10px',
+                            borderBottom: si < col.skills.length - 1 ? '0.5px solid rgba(0,0,0,0.07)' : 'none',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: 6,
+                          }}
+                        >
+                          {/* Name + proficiency label */}
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 4 }}>
+                            <span
+                              className="sk-name"
+                              style={{ fontSize: 12, color: 'rgba(0,0,0,0.72)', fontWeight: 500, opacity: 0.85, transition: 'opacity 0.15s' }}
+                            >
+                              {skill.name}
+                            </span>
+                            <span style={{ fontSize: 10, color: 'rgba(0,0,0,0.35)', flexShrink: 0, textAlign: 'right' }}>
+                              {skill.label}
+                            </span>
+                          </div>
+                          {/* Progress bar */}
+                          <div style={{ height: 5, borderRadius: 99, background: 'rgba(0,0,0,0.18)', overflow: 'hidden' }}>
+                            <div
+                              className="sk-bar-fill"
+                              style={{
+                                height: '100%',
+                                borderRadius: 99,
+                                background: col.fill,
+                                '--bw': `${skill.pct}%`,
+                                transitionDelay: skillsVisible ? `${ci * 0.06 + si * 0.05}s` : '0s',
+                                willChange: 'width',
+                              } as React.CSSProperties}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            );
+          })()}
+
+          {/* ── FOOTER ROW ───────────────────────────────────────────── */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', paddingTop: 16, borderTop: '0.5px solid rgba(0,0,0,0.12)' }}>
+            <span style={{ fontSize: 12, color: 'rgba(0,0,0,0.38)' }}>30+ skills &amp; counting</span>
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 7,
+              fontSize: 12,
+              padding: '6px 14px',
+              border: '0.5px solid rgba(0,0,0,0.18)',
+              borderRadius: 9999,
+              color: 'rgba(0,0,0,0.65)',
+            }}>
+              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#22c55e', display: 'inline-block', flexShrink: 0, animation: 'pulse 2s cubic-bezier(0.4,0,0.6,1) infinite' }} />
+              Open to new projects
+            </div>
+          </div>
         </FlowSection>
 
         {/* ══════════════════════════════════════
-            04 — CERTIFICATIONS
+            04 — CERTIFICATIONS  (unchanged)
         ══════════════════════════════════════ */}
         <FlowSection
-          id="certifications"
           aria-label="Certifications"
           style={{ backgroundColor: '#1A3DE8', color: '#fff' }}
         >
@@ -735,62 +778,55 @@ export default function Portfolio() {
 
           <hr className="border-0 border-t border-white/20" />
 
-          <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {certifications.map((cert) => {
               const Icon = cert.icon;
               return (
-                <li key={cert.id} className="flex">
-                  <button
-                    type="button"
-                    onClick={(e) => openCert(cert, e.currentTarget)}
-                    aria-label={`Preview certificate: ${cert.title}, ${cert.issuer}, ${cert.date}`}
-                    className="group flex w-full flex-col gap-2 border border-white/20 p-3 text-left transition-[background-color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/[0.12] focus-visible:outline-white sm:p-4"
-                    style={{ background: 'rgba(255,255,255,0.06)' }}
+                <div
+                  key={cert.id}
+                  className="border border-white/20 p-3 sm:p-4 flex flex-col gap-2 hover:border-white/50 hover:bg-white/10 transition-all group cursor-default"
+                  style={{ background: 'rgba(255,255,255,0.06)' }}
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <Icon size={14} className="text-white/60 shrink-0" />
+                    <span className="text-[10px] uppercase tracking-wider text-white/60 font-bold">
+                      {cert.issuer}
+                    </span>
+                  </div>
+                  <p
+                    className="text-[13px] font-bold leading-snug text-white"
+                    style={{
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                    }}
                   >
-                    <span className="flex w-full items-center justify-between gap-1">
-                      <Icon size={14} aria-hidden="true" className="shrink-0 text-white/80" />
-                      <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-white/80">
-                        <span
-                          aria-hidden="true"
-                          className="h-1.5 w-1.5 shrink-0"
-                          style={{ background: ISSUER_COLOR[cert.issuer] ?? 'rgba(255,255,255,0.6)' }}
-                        />
-                        {cert.issuer}
-                      </span>
-                    </span>
-                    <span
-                      className="text-[13px] font-bold leading-snug text-white"
-                      style={{
-                        display: '-webkit-box',
-                        WebkitLineClamp: 2,
-                        WebkitBoxOrient: 'vertical',
-                        overflow: 'hidden',
-                      }}
+                    {cert.title}
+                  </p>
+                  <div className="flex items-center justify-between mt-auto pt-1">
+                    <span className="text-[11px] text-white/50 font-semibold">{cert.date}</span>
+                    <button
+                      onClick={() => setPreviewCert(cert)}
+                      className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/70 hover:text-white transition-colors"
                     >
-                      {cert.title}
-                    </span>
-                    <span className="mt-auto flex w-full items-center justify-between pt-1">
-                      <span className="text-[11px] font-semibold tabular-nums text-white/75">{cert.date}</span>
-                      <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/85 transition-colors group-hover:text-white">
-                        <Eye size={11} aria-hidden="true" /> Preview
-                      </span>
-                    </span>
-                  </button>
-                </li>
+                      <Eye size={11} /> Preview
+                    </button>
+                  </div>
+                </div>
               );
             })}
-          </ul>
+          </div>
         </FlowSection>
 
         {/* ══════════════════════════════════════
-            05 — CONTACT
+            05 — CONTACT  (unchanged)
         ══════════════════════════════════════ */}
         <FlowSection
-          id="contact"
           aria-label="Contact"
           style={{ backgroundColor: '#000', color: '#fff' }}
         >
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/60">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] opacity-50">
             05 — Let's Connect
           </p>
 
@@ -808,63 +844,40 @@ export default function Portfolio() {
           <div className="flex flex-col gap-8 sm:flex-row sm:flex-wrap sm:gap-[4vw] sm:items-start">
             <div className="flex-1 min-w-[200px] flex flex-col gap-5">
               <p
-                className="leading-relaxed text-white/70"
-                style={{ fontSize: 'clamp(1rem, 1.3vw, 1.15rem)', maxWidth: '46ch' }}
+                className="leading-relaxed opacity-55"
+                style={{ fontSize: 'clamp(0.875rem, 1.3vw, 1.1rem)', maxWidth: '44ch' }}
               >
                 Open to freelance work, full-time roles, and creative collaborations. Whether you
                 have a project in mind or just want to say hi — drop me a message.
               </p>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="group inline-flex items-center gap-2 font-bold tracking-tight text-white underline decoration-white/25 decoration-1 underline-offset-[0.22em] transition-colors hover:decoration-[#FD5201] focus-visible:outline-white break-all sm:break-normal"
-                  style={{ fontSize: 'clamp(1.15rem, 2.4vw, 2.1rem)' }}
-                >
-                  {EMAIL}
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="h-[0.8em] w-[0.8em] shrink-0 text-[#FD5201] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
-                </a>
-                <button
-                  type="button"
-                  onClick={copyEmail}
-                  className="inline-flex items-center gap-1.5 border border-white/20 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-white/75 hover:border-white/60 hover:text-white transition-colors focus-visible:outline-white"
-                >
-                  {copied ? <Check size={11} aria-hidden="true" /> : <Copy size={11} aria-hidden="true" />}
-                  <span aria-live="polite">{copied ? 'Copied' : 'Copy email'}</span>
-                </button>
-              </div>
-
               <div className="flex flex-col gap-3">
-                {socials.filter((s) => s.label !== 'Email').map(({ label, href, displayHref, Icon }) => (
-                  <div key={label} className="flex items-center gap-3">
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-3 group w-fit focus-visible:outline-white"
-                    >
-                      <span className="w-10 h-10 border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-black group-hover:border-white transition-colors shrink-0">
-                        <Icon size={15} />
-                      </span>
-                      <span className="text-sm text-white/70 group-hover:text-white transition-colors break-all">
-                        <span className="sr-only">{label}: </span>{displayHref}
-                      </span>
-                    </a>
-                  </div>
+                {socials.map(({ label, href, displayHref, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={label !== 'Email' ? '_blank' : undefined}
+                    rel={label !== 'Email' ? 'noopener noreferrer' : undefined}
+                    className="flex items-center gap-3 group w-fit"
+                  >
+                    <span className="w-9 h-9 border border-white/15 flex items-center justify-center group-hover:bg-white group-hover:text-black group-hover:border-white transition-all shrink-0">
+                      <Icon size={15} />
+                    </span>
+                    <span className="text-sm opacity-50 group-hover:opacity-100 transition-opacity break-all">
+                      {displayHref}
+                    </span>
+                  </a>
                 ))}
               </div>
             </div>
 
             <div className="flex flex-col gap-3 w-full sm:min-w-[200px] sm:w-auto">
               <div className="border border-white/10 p-4 sm:p-5">
-                <p className="text-[10px] uppercase tracking-widest text-white/60 mb-2">Location</p>
+                <p className="text-[10px] uppercase tracking-widest opacity-35 mb-2">Location</p>
                 <p className="text-sm font-bold">Vellore, Tamil Nadu, India</p>
               </div>
               <div className="border border-white/10 p-4 sm:p-5">
-                <p className="text-[10px] uppercase tracking-widest text-white/60 mb-2">Status</p>
+                <p className="text-[10px] uppercase tracking-widest opacity-35 mb-2">Status</p>
                 <p className="text-sm font-bold flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse inline-block" />
                   Open to opportunities
@@ -875,84 +888,77 @@ export default function Portfolio() {
 
           <hr className="border-0 border-t border-white/10" />
 
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="text-[10px] uppercase tracking-widest text-white/55">
-              © {new Date().getFullYear()} Ronit Mexson
-            </p>
-            <a
-              href="#about"
-              onClick={(e) => { e.preventDefault(); scrollToSection('about'); }}
-              className="group inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors focus-visible:outline-white"
-            >
-              Back to top
-              <ArrowUp size={12} aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5" />
-            </a>
-          </div>
+          <p className="text-[10px] uppercase tracking-widest opacity-25">
+            © 2026 Ronit Mexson
+          </p>
         </FlowSection>
 
       </FlowArt>
 
       {/* ══════════════════════════════════════
-          CERTIFICATE PREVIEW MODAL
+          CERTIFICATE PREVIEW MODAL  (unchanged)
       ══════════════════════════════════════ */}
-      {previewCert && (() => {
-        const idx = certifications.findIndex((c) => c.id === previewCert.id);
-        return (
+      {previewCert && (
         <div
           className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-[4vw]"
-          style={{ background: 'rgba(0,0,0,0.9)', animation: 'fadeIn 0.2s ease-out both' }}
-          onClick={closeCert}
+          style={{ background: 'rgba(0,0,0,0.92)', backdropFilter: 'blur(20px)' }}
+          onClick={() => setPreviewCert(null)}
         >
           <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="cert-dialog-title"
-            className="relative w-full sm:max-w-3xl flex flex-col"
+            className="relative w-full sm:max-w-2xl flex flex-col"
             style={{
               background: '#0c1220',
-              border: '1px solid rgba(255,255,255,0.1)',
+              border: '1px solid rgba(255,255,255,0.08)',
               boxShadow: '0 32px 80px rgba(0,0,0,0.6)',
               maxHeight: '95dvh',
               overflowY: 'auto',
-              animation: 'dialogIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both',
             }}
             onClick={e => e.stopPropagation()}
           >
             <div
-              className="h-[2px] w-full shrink-0 transition-colors duration-300"
-              style={{ background: ISSUER_COLOR[previewCert.issuer] ?? 'rgba(255,255,255,0.2)' }}
+              className="h-[2px] w-full shrink-0"
+              style={{
+                background: (() => {
+                  const map: Record<string, string> = {
+                    'DeepLearning.AI': '#fb923c',
+                    Google:            '#60a5fa',
+                    Meta:              '#818cf8',
+                    IBM:               '#34d399',
+                    Udemy:             '#a78bfa',
+                  };
+                  return map[previewCert.issuer] ?? 'rgba(255,255,255,0.2)';
+                })(),
+              }}
             />
 
-            <div className="flex items-start justify-between gap-6 px-5 sm:px-7 py-5 border-b border-white/[0.08]">
+            <div className="flex items-start justify-between gap-6 px-7 py-5 border-b border-white/[0.07]">
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center gap-2">
                   <span
-                    className="text-[10px] font-bold uppercase tracking-[0.2em] px-2 py-0.5 border"
-                    style={{ borderColor: 'rgba(255,255,255,0.14)', background: 'rgba(255,255,255,0.04)', color: 'rgba(255,255,255,0.75)' }}
+                    className="text-[9px] font-bold uppercase tracking-[0.2em] px-2 py-0.5 border"
+                    style={{ borderColor: 'rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.04)', color: 'rgba(255,255,255,0.45)' }}
                   >
                     {previewCert.issuer}
                   </span>
-                  <span className="text-[10px] uppercase tracking-widest text-white/60 tabular-nums">· {previewCert.date}</span>
+                  <span className="text-[9px] uppercase tracking-widest opacity-25">· {previewCert.date}</span>
                 </div>
-                <h3 id="cert-dialog-title" className="text-base font-bold text-white leading-snug max-w-[40ch]">
+                <h3 className="text-[15px] font-bold text-white leading-snug max-w-[36ch]">
                   {previewCert.title}
                 </h3>
               </div>
 
               <button
-                ref={modalCloseRef}
-                type="button"
-                onClick={closeCert}
+                onClick={() => setPreviewCert(null)}
                 aria-label="Close preview"
-                className="shrink-0 mt-0.5 w-9 h-9 border border-white/15 flex items-center justify-center text-white/70 hover:text-white hover:border-white/50 hover:bg-white/5 transition-colors duration-150 focus-visible:outline-white"
+                className="shrink-0 mt-0.5 w-8 h-8 border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/40 hover:bg-white/5 transition-all duration-150"
               >
-                <X size={14} aria-hidden="true" />
+                <X size={13} />
               </button>
             </div>
 
             <div
-              className="relative w-full flex items-center justify-center overflow-hidden bg-white/[0.02]"
-              style={{ aspectRatio: '1.3 / 1', maxHeight: '62dvh' }}
+              className="relative w-full flex items-center justify-center overflow-hidden"
+              style={{ background: 'rgba(255,255,255,0.02)', minHeight: 320, maxHeight: 500 }}
             >
               {[
                 'top-3 left-3 border-t border-l',
@@ -960,80 +966,81 @@ export default function Portfolio() {
                 'bottom-3 left-3 border-b border-l',
                 'bottom-3 right-3 border-b border-r',
               ].map(cls => (
-                <span key={cls} className={`absolute w-4 h-4 pointer-events-none ${cls}`} style={{ borderColor: 'rgba(255,255,255,0.1)' }} />
+                <span key={cls} className={`absolute w-4 h-4 pointer-events-none ${cls}`} style={{ borderColor: 'rgba(255,255,255,0.08)' }} />
               ))}
               <img
-                key={previewCert.id}
                 src={previewCert.file}
-                alt={`Certificate: ${previewCert.title}, issued by ${previewCert.issuer}`}
-                className="h-full w-full object-contain p-4 sm:p-6"
-                style={{ animation: 'fadeIn 0.25s ease-out both' }}
-                onError={e => { e.currentTarget.style.visibility = 'hidden'; }}
+                alt={previewCert.title}
+                className="w-full h-full object-contain px-6 py-6"
+                style={{ maxHeight: 500 }}
+                onError={e => {
+                  const el = e.currentTarget as HTMLImageElement;
+                  el.style.display = 'none';
+                  const parent = el.parentElement;
+                  if (parent) {
+                    parent.innerHTML = `
+                      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:4rem;color:rgba(255,255,255,.2);text-align:center">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" style="opacity:.4">
+                          <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z"/>
+                        </svg>
+                        <div>
+                          <p style="font-size:13px;font-weight:700;color:rgba(255,255,255,.35);margin-bottom:6px">Certificate not found</p>
+                          <p style="font-size:11px;line-height:1.7;color:rgba(255,255,255,.2)">
+                            Place the file at<br/>
+                            <code style="font-family:monospace;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:3px;font-size:10px">
+                              public/certificates/
+                            </code>
+                          </p>
+                        </div>
+                      </div>
+                    `;
+                  }
+                }}
               />
             </div>
 
             <div
-              className="flex items-center justify-between gap-4 px-5 sm:px-7 py-4 border-t border-white/[0.08]"
+              className="flex items-center justify-between gap-4 px-7 py-4 border-t border-white/[0.07]"
               style={{ background: 'rgba(255,255,255,0.015)' }}
             >
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="text-[11px] font-bold tabular-nums text-white/70 shrink-0">
-                  {String(idx + 1).padStart(2, '0')} / {String(certifications.length).padStart(2, '0')}
-                </span>
-                <div className="hidden sm:flex items-center">
-                  {certifications.map((c) => (
-                    <button
-                      key={c.id}
-                      type="button"
-                      onClick={() => setPreviewCert(c)}
-                      aria-label={`View ${c.title}`}
-                      aria-current={previewCert.id === c.id ? 'true' : undefined}
-                      className="flex h-6 items-center px-[3px] focus-visible:outline-white"
-                    >
-                      <span
-                        className="block transition-all duration-200"
-                        style={{
-                          width: previewCert.id === c.id ? 20 : 6,
-                          height: 3,
-                          borderRadius: 2,
-                          background: previewCert.id === c.id ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.25)',
-                        }}
-                      />
-                    </button>
-                  ))}
-                </div>
+              <div className="flex items-center gap-3">
+                {certifications.map((c, i) => (
+                  <button
+                    key={c.id}
+                    onClick={() => setPreviewCert(certifications[i])}
+                    aria-label={`View ${c.title}`}
+                    className="transition-all duration-200"
+                    style={{
+                      width: previewCert.id === c.id ? 20 : 5,
+                      height: 3,
+                      borderRadius: 2,
+                      background: previewCert.id === c.id ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.15)',
+                    }}
+                  />
+                ))}
               </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <a
-                  href={previewCert.file}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mr-1 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-white/70 hover:text-white transition-colors focus-visible:outline-white"
-                >
-                  Full size <ExternalLink size={11} aria-hidden="true" />
-                </a>
+              <div className="flex items-center gap-2">
                 <button
-                  type="button"
-                  onClick={() => stepCert(-1)}
-                  className="w-9 h-9 border border-white/15 flex items-center justify-center text-white/70 hover:text-white hover:border-white/40 hover:bg-white/5 transition-colors duration-150 focus-visible:outline-white"
+                  onClick={() => {
+                    const idx = certifications.findIndex(c => c.id === previewCert.id);
+                    setPreviewCert(certifications[(idx - 1 + certifications.length) % certifications.length]);
+                  }}
+                  className="w-8 h-8 border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/30 hover:bg-white/5 transition-all duration-150 text-xs font-bold"
                   aria-label="Previous certificate"
-                >
-                  <ChevronLeft size={15} aria-hidden="true" />
-                </button>
+                >←</button>
                 <button
-                  type="button"
-                  onClick={() => stepCert(1)}
-                  className="w-9 h-9 border border-white/15 flex items-center justify-center text-white/70 hover:text-white hover:border-white/40 hover:bg-white/5 transition-colors duration-150 focus-visible:outline-white"
+                  onClick={() => {
+                    const idx = certifications.findIndex(c => c.id === previewCert.id);
+                    setPreviewCert(certifications[(idx + 1) % certifications.length]);
+                  }}
+                  className="w-8 h-8 border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/30 hover:bg-white/5 transition-all duration-150 text-xs font-bold"
                   aria-label="Next certificate"
-                >
-                  <ChevronRight size={15} aria-hidden="true" />
-                </button>
+                >→</button>
               </div>
             </div>
           </div>
         </div>
-        );
-      })()}
+      )}
     </>
   );
 }
