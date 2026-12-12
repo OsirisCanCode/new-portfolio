@@ -78,7 +78,7 @@ To run this project locally:
 
 ## ☁️ Deployment
 
-The site is deployed on **Cloudflare Pages** from the `main` branch of this repository and served at [ronitmexson.xyz](https://ronitmexson.xyz).
+The site is deployed on **Cloudflare Pages** from the `main` branch of this repository and served at [ronitmesxon.xyz](https://ronitmesxon.xyz).
 
 | Setting | Value |
 |---|---|

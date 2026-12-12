@@ -45,7 +45,7 @@ const projects = [
       'A fast, recruiter-focused portfolio that turns identity, proof, and potential into a scannable story.',
     tech: ['React', 'TypeScript', 'Vite', 'Tailwind', 'GSAP'],
     github: 'https://github.com/ronitmexson2924/new-portfolio',
-    live: 'https://ronitmexson.xyz',
+    live: 'https://ronitmesxon.xyz',
     accent: '#FD5201',
   },
   {
