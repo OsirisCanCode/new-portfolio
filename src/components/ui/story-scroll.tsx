@@ -12,6 +12,7 @@ function cx(...parts: Array<string | undefined | false | null>): string {
 }
 
 export interface FlowSectionProps {
+  id?: string;
   className?: string;
   style?: React.CSSProperties;
   children: React.ReactNode;
@@ -19,12 +20,16 @@ export interface FlowSectionProps {
 }
 
 export const FlowSection: React.FC<FlowSectionProps> = ({
+  id,
   className,
   style = {},
   children,
   'aria-label': ariaLabel,
 }) => (
   <section
+    // Not a DOM id on purpose: a native #fragment jump would fight the GSAP
+    // pins. lib/scroll.ts resolves `data-section` and scrolls to it itself.
+    data-section={id}
     data-flow-section
     aria-label={ariaLabel}
     className={cx('relative min-h-screen w-full overflow-hidden', className)}
