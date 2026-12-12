@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import FlowArt, { FlowSection } from '../components/ui/story-scroll.tsx';
 import {
   Mail,
@@ -10,6 +10,7 @@ import {
   Eye,
 } from 'lucide-react';
 import heroImg from '../assets/hero.png';
+import SkillsSection from './SkillsSection';
 
 const GithubIcon = ({ size = 24 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -122,20 +123,6 @@ const socials = [
 export default function Portfolio() {
   const [activeProject, setActiveProject] = useState(0);
   const [previewCert, setPreviewCert] = useState<Cert | null>(null);
-  const [skillsVisible, setSkillsVisible] = useState(false);
-  const skillsGridRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = skillsGridRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setSkillsVisible(true); },
-      { threshold: 0.15 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   const proj = projects[activeProject];
 
   // ── Shared squared preview window content ─────────────────────────────────
@@ -549,213 +536,13 @@ export default function Portfolio() {
         </FlowSection>
 
         {/* ══════════════════════════════════════
-            03 — SKILLS  (5-column vertical layout)
+            03 — SKILLS  (see SkillsSection.tsx)
         ══════════════════════════════════════ */}
         <FlowSection
           aria-label="Skills"
           style={{ backgroundColor: '#F5F0E6', color: '#1a1a1a' }}
         >
-          <style>{`
-            /* Bar animation: starts at 0, triggers when .skills-revealed is added to the grid */
-            .sk-bar-fill {
-              width: 0 !important;
-              transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-            }
-            .skills-revealed .sk-bar-fill { width: var(--bw) !important; }
-            /* Subtle row hover */
-            .sk-row:hover .sk-name { opacity: 1; }
-            .sk-row:hover .sk-bar-fill { opacity: 0.85; }
-          `}</style>
-
-          {/* ── HEADER ROW ───────────────────────────────────────────── */}
-          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap', paddingBottom: 16, borderBottom: '0.5px solid rgba(0,0,0,0.12)' }}>
-            {/* Left */}
-            <div>
-              <p style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.18em', color: 'rgba(0,0,0,0.38)', marginBottom: 6 }}>
-                03 — SKILLS
-              </p>
-              <h2 style={{ fontSize: 'clamp(2.5rem, 7vw, 8rem)', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 0.88, textTransform: 'uppercase', margin: 0 }}>
-                WHAT I <span style={{ opacity: 0.25 }}>KNOW</span>
-              </h2>
-            </div>
-            {/* Right */}
-            <div style={{ textAlign: 'right' }}>
-              <p style={{ fontSize: 26, fontWeight: 500, lineHeight: 1, letterSpacing: '-0.02em', margin: '0 0 4px' }}>30+</p>
-              <p style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.14em', color: 'rgba(0,0,0,0.38)', margin: 0 }}>
-                TOOLS &amp; TECHNOLOGIES
-              </p>
-            </div>
-          </div>
-
-          {/* ── 5-COLUMN GRID ────────────────────────────────────────── */}
-          {(() => {
-            const cols = [
-              {
-                key: 'Languages',
-                dot: '#7F77DD',
-                fill: '#7F77DD',
-                skills: [
-                  { name: 'JavaScript',  label: 'Expert',       pct: 95 },
-                  { name: 'TypeScript',  label: 'Expert',       pct: 90 },
-                  { name: 'Python',      label: 'Advanced',     pct: 85 },
-                  { name: 'Java',        label: 'Advanced',     pct: 75 },
-                  { name: 'C',           label: 'Intermediate', pct: 65 },
-                  { name: 'C++',         label: 'Intermediate', pct: 60 },
-                ],
-              },
-              {
-                key: 'Frontend',
-                dot: '#D85A30',
-                fill: '#D85A30',
-                skills: [
-                  { name: 'React',        label: 'Expert',   pct: 95 },
-                  { name: 'HTML5',        label: 'Expert',   pct: 95 },
-                  { name: 'CSS3',         label: 'Expert',   pct: 90 },
-                  { name: 'Tailwind CSS', label: 'Advanced', pct: 85 },
-                  { name: 'Bootstrap',    label: 'Advanced', pct: 80 },
-                ],
-              },
-              {
-                key: 'Backend',
-                dot: '#1D9E75',
-                fill: '#1D9E75',
-                skills: [
-                  { name: 'Node.js',     label: 'Expert',       pct: 90 },
-                  { name: 'Express.js',  label: 'Expert',       pct: 90 },
-                  { name: 'MongoDB',     label: 'Advanced',     pct: 80 },
-                  { name: 'PostgreSQL',  label: 'Advanced',     pct: 78 },
-                  { name: 'MySQL',       label: 'Intermediate', pct: 70 },
-                ],
-              },
-              {
-                key: 'AI / ML',
-                dot: '#378ADD',
-                fill: '#378ADD',
-                skills: [
-                  { name: 'TensorFlow',   label: 'Advanced',     pct: 80 },
-                  { name: 'PyTorch',      label: 'Advanced',     pct: 78 },
-                  { name: 'Scikit-learn', label: 'Advanced',     pct: 82 },
-                  { name: 'Keras',        label: 'Intermediate', pct: 65 },
-                ],
-              },
-              {
-                key: 'DevOps',
-                dot: '#E85D24',
-                fill: '#E85D24',
-                skills: [
-                  { name: 'Docker',     label: 'Beginner', pct: 9  },
-                  { name: 'Kubernetes', label: 'Beginner', pct: 8  },
-                  { name: 'AWS',        label: 'Beginner', pct: 10 },
-                  { name: 'GCP',        label: 'Beginner', pct: 10 },
-                  { name: 'Linux',      label: 'Advanced', pct: 85 },
-                  { name: 'Git',        label: 'Expert',   pct: 95 },
-                  { name: 'GitHub',     label: 'Expert',   pct: 95 },
-                ],
-              },
-            ];
-
-            return (
-              <div
-                ref={skillsGridRef}
-                className={skillsVisible ? 'skills-revealed' : ''}
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(5, 1fr)',
-                  gap: 1,
-                  background: 'rgba(0,0,0,0.10)',
-                  borderRadius: 0,
-                  overflow: 'hidden',
-                  margin: '0 -32px',
-                }}
-              >
-                {cols.map((col, ci) => (
-                  <div
-                    key={col.key}
-                    style={{
-                      background: '#F5F0E6',
-                      display: 'flex',
-                      flexDirection: 'column',
-                    }}
-                  >
-                    {/* Column header */}
-                    <div style={{ padding: '14px 16px 12px', borderBottom: '0.5px solid rgba(0,0,0,0.10)' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 5 }}>
-                        <span style={{ width: 7, height: 7, borderRadius: '50%', background: col.dot, flexShrink: 0, display: 'inline-block' }} />
-                        <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em', color: 'rgba(0,0,0,0.7)' }}>
-                          {col.key}
-                        </span>
-                      </div>
-                      <p style={{ fontSize: 10, color: 'rgba(0,0,0,0.35)', margin: 0, paddingLeft: 14 }}>
-                        {col.skills.length} skills
-                      </p>
-                    </div>
-
-                    {/* Skill rows */}
-                    <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-                      {col.skills.map((skill, si) => (
-                        <div
-                          key={skill.name}
-                          className="sk-row"
-                          style={{
-                            padding: '10px 16px 10px',
-                            borderBottom: si < col.skills.length - 1 ? '0.5px solid rgba(0,0,0,0.07)' : 'none',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: 6,
-                          }}
-                        >
-                          {/* Name + proficiency label */}
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 4 }}>
-                            <span
-                              className="sk-name"
-                              style={{ fontSize: 12, color: 'rgba(0,0,0,0.72)', fontWeight: 500, opacity: 0.85, transition: 'opacity 0.15s' }}
-                            >
-                              {skill.name}
-                            </span>
-                            <span style={{ fontSize: 10, color: 'rgba(0,0,0,0.35)', flexShrink: 0, textAlign: 'right' }}>
-                              {skill.label}
-                            </span>
-                          </div>
-                          {/* Progress bar */}
-                          <div style={{ height: 5, borderRadius: 99, background: 'rgba(0,0,0,0.18)', overflow: 'hidden' }}>
-                            <div
-                              className="sk-bar-fill"
-                              style={{
-                                height: '100%',
-                                borderRadius: 99,
-                                background: col.fill,
-                                '--bw': `${skill.pct}%`,
-                                transitionDelay: skillsVisible ? `${ci * 0.06 + si * 0.05}s` : '0s',
-                                willChange: 'width',
-                              } as React.CSSProperties}
-                            />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            );
-          })()}
-
-          {/* ── FOOTER ROW ───────────────────────────────────────────── */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', paddingTop: 16, borderTop: '0.5px solid rgba(0,0,0,0.12)' }}>
-            <span style={{ fontSize: 12, color: 'rgba(0,0,0,0.38)' }}>30+ skills &amp; counting</span>
-            <div style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 7,
-              fontSize: 12,
-              padding: '6px 14px',
-              border: '0.5px solid rgba(0,0,0,0.18)',
-              borderRadius: 9999,
-              color: 'rgba(0,0,0,0.65)',
-            }}>
-              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#22c55e', display: 'inline-block', flexShrink: 0, animation: 'pulse 2s cubic-bezier(0.4,0,0.6,1) infinite' }} />
-              Open to new projects
-            </div>
-          </div>
+          <SkillsSection />
         </FlowSection>
 
         {/* ══════════════════════════════════════
