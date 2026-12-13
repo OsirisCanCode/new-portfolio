@@ -133,39 +133,6 @@ const projects: Project[] = [
     live: '#',
     accent: '#2dd4bf',
   },
-  {
-    id: 9,
-    shortTitle: 'Algo Viz',
-    title: 'Algorithm Visualizer',
-    description:
-      'An interactive visual tool that makes algorithmic thinking easier to understand and explain.',
-    tech: ['JavaScript', 'React', 'Data Structures', 'Animation'],
-    github: 'https://github.com/ronitmexson2924/Algorithm-Visulizer',
-    live: 'https://ronitmexson2924.github.io/Algorithm-Visulizer/',
-    accent: '#60a5fa',
-  },
-  {
-    id: 10,
-    shortTitle: 'C++ OOP',
-    title: 'Inheritance in C++',
-    description:
-      "A tool that can teach a person about 'Inheritance in C++' by simple texts and graphs. Made as a subject project in College.",
-    tech: ['HTML', 'CSS', 'JavaScript', 'Animation'],
-    github: 'https://github.com/ronitmexson2924/Inheritance-in-C-',
-    live: 'https://ronitmexson2924.github.io/Inheritance-in-C-/',
-    accent: '#a78bfa',
-  },
-  {
-    id: 11,
-    shortTitle: 'Piano',
-    title: 'Virtual Piano',
-    description:
-      'A beautiful, interactive virtual piano. Play musical notes with your mouse, keyboard, or touch device.',
-    tech: ['React', 'Vite', 'Web Audio API', 'GSAP'],
-    github: 'https://github.com/ronitmexson2924/Music-Box',
-    live: 'https://music-box-virtual-piano.netlify.app',
-    accent: '#f472b6',
-  },
 ];
 
 
