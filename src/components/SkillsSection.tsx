@@ -121,7 +121,7 @@ export default function SkillsSection() {
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-b border-black/10 pb-5 sm:pb-6">
         <div>
           <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-black/55">
-            03 — Skills
+            04 — Skills
           </p>
           <h2
             className="m-0 uppercase"

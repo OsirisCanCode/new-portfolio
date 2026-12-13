@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import heroImg from '../assets/hero.png';
 import SkillsSection from './SkillsSection';
+import DsaSection from './DsaSection';
 
 const GithubIcon = ({ size = 24 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -28,9 +29,33 @@ const LinkedinIcon = ({ size = 24 }: { size?: number }) => (
 // DATA
 // ─────────────────────────────────────────────────────────────────
 
-const projects = [
+interface Project {
+  id: number;
+  shortTitle: string;
+  title: string;
+  description: string;
+  tech: string[];
+  github: string;   // '#' when the code is private
+  live: string;     // '#' when there is no live demo
+  image?: string;   // screenshot, for sites that can't be embedded
+  accent: string;
+}
+
+const projects: Project[] = [
   {
     id: 1,
+    shortTitle: 'SkillMantle',
+    title: 'SkillMantle',
+    description:
+      'An adaptive learning platform that turns "learn to code" into a personal, week-by-week roadmap: 250 lessons, 410 coding problems run in a sandbox, and an AI tutor that knows your plan.',
+    tech: ['Next.js', 'React', 'TypeScript', 'Express', 'Prisma', 'PostgreSQL'],
+    github: '#',
+    live: 'https://skillmantle.com',
+    image: '/projects/skillmantle.png',
+    accent: '#7C5CFF',
+  },
+  {
+    id: 2,
     shortTitle: 'Portfolio',
     title: 'Portfolio Website',
     description:
@@ -41,18 +66,75 @@ const projects = [
     accent: '#FD5201',
   },
   {
-    id: 2,
+    id: 3,
     shortTitle: 'LearnOpto',
     title: 'LearnOpto',
     description:
       'A platform where a learner can find the optimum resources for his/her study needs. The outputs are totally unbiased.',
     tech: ['React', 'Node', 'AI/ML', 'Data Analysis', 'API'],
     github: 'https://github.com/ronitmexson2924/LearnOpto',
-    live: 'https://learn-quest-hub-41.lovable.app',
+    live: 'https://learnopto.site',
+    image: '/projects/learnopto.png',
     accent: '#34d399',
   },
   {
-    id: 3,
+    id: 4,
+    shortTitle: 'C--',
+    title: 'C-- Language',
+    description:
+      'A statically typed programming language built on "safety by removal": no null pointers, no pointer arithmetic, immutable by default. Handwritten lexer, parser, type checker, interpreter and C99 transpiler, with a web playground.',
+    tech: ['Python', 'Compilers', 'C99', 'JavaScript'],
+    github: 'https://github.com/ronitmexson2924/C--',
+    live: 'https://cmm-lang.ronitmexson9.workers.dev',
+    image: '/projects/c-minus-minus.png',
+    accent: '#38bdf8',
+  },
+  {
+    id: 5,
+    shortTitle: 'Exam Coach',
+    title: 'Exam Coach Skill',
+    description:
+      'A Claude skill that turns your syllabus, notes and past papers into a study plan: it ranks important topics, explains them simply, suggests resources and videos, then quizzes you and tracks your progress.',
+    tech: ['Claude Skills', 'Python', 'Prompt Engineering', 'AI Agents'],
+    github: 'https://github.com/ronitmexson2924/exam-coach-skill',
+    live: '#',
+    accent: '#D97757',
+  },
+  {
+    id: 6,
+    shortTitle: 'XAI',
+    title: 'XAI Project',
+    description:
+      'An explainable, adaptive tutor for data structures and algorithms. It models what you know and how you learn, shapes each explanation to fit, and shows why it made every decision.',
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'Next.js', 'TypeScript'],
+    github: 'https://github.com/ronitmexson2924/xai-project',
+    live: '#',
+    accent: '#facc15',
+  },
+  {
+    id: 7,
+    shortTitle: 'Psychometrics',
+    title: 'Graph-Based Psychometric Analysis',
+    description:
+      'A cloud-native personality analysis platform that turns assessment answers into trait networks, with graph analytics, personality tracking over time and explainable recommendations.',
+    tech: ['Python', 'Flask', 'NetworkX', 'React', 'AWS Serverless'],
+    github: 'https://github.com/ronitmexson2924/graph-based-psychometric-analysis',
+    live: '#',
+    accent: '#fb923c',
+  },
+  {
+    id: 8,
+    shortTitle: 'ChronoRoute',
+    title: 'ChronoRoute',
+    description:
+      'A research prototype of an SDN controller for time-sensitive traffic. It predicts delivery times across network paths and decides whether to forward, reroute, deprioritise or drop data based on how useful it will be on arrival.',
+    tech: ['Python', 'SDN', 'OpenFlow', 'Mininet', 'Streamlit'],
+    github: '#',
+    live: '#',
+    accent: '#2dd4bf',
+  },
+  {
+    id: 9,
     shortTitle: 'Algo Viz',
     title: 'Algorithm Visualizer',
     description:
@@ -63,7 +145,7 @@ const projects = [
     accent: '#60a5fa',
   },
   {
-    id: 4,
+    id: 10,
     shortTitle: 'C++ OOP',
     title: 'Inheritance in C++',
     description:
@@ -74,7 +156,7 @@ const projects = [
     accent: '#a78bfa',
   },
   {
-    id: 5,
+    id: 11,
     shortTitle: 'Piano',
     title: 'Virtual Piano',
     description:
@@ -196,6 +278,15 @@ export default function Portfolio() {
             `position: absolute` + top/left:0 ensures the height percentage
             is relative to the positioned parent, not the flex item.
           */}
+          {proj.image ? (
+            <img
+              key={proj.id}
+              src={proj.image}
+              alt={`${proj.title} homepage`}
+              loading="lazy"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}
+            />
+          ) : (
           <iframe
             key={proj.id}
             src={proj.live}
@@ -213,6 +304,7 @@ export default function Portfolio() {
               pointerEvents:   'none',
             }}
           />
+          )}
           {/* Bottom fade */}
           <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 28, background: 'linear-gradient(to top, #111, transparent)', pointerEvents: 'none' }} />
           {/* Accent tint */}
@@ -397,7 +489,7 @@ export default function Portfolio() {
 
           <div className="grid grid-cols-2 gap-x-[6vw] gap-y-4 sm:flex sm:flex-wrap sm:gap-[4vw]">
             {[
-              { val: '5+', lbl: 'Projects' },
+              { val: `${projects.length}+`, lbl: 'Projects' },
               { val: '11+', lbl: 'Certifications' },
               { val: '2028', lbl: 'Graduating' },
             ].map(({ val, lbl }) => (
@@ -459,12 +551,19 @@ export default function Portfolio() {
                     style={{ backgroundColor: proj.accent }}
                   />
                   <p className="text-sm sm:text-base lg:text-xl font-bold uppercase tracking-widest text-white/50">
-                    0{proj.id} — Project
+                    {String(proj.id).padStart(2, '0')} — Project
                   </p>
                 </div>
                 <h2
                   className="font-bold leading-[0.88] uppercase tracking-tight"
-                  style={{ fontSize: 'clamp(3rem, 10vw, 12rem)', wordBreak: 'break-word', lineHeight: '0.9' }}
+                  style={{
+                    // Long names step down so whole words fit instead of breaking mid-word.
+                    fontSize: Math.max(...proj.title.split(/\s+/).map((w) => w.length)) >= 12 || proj.title.length > 24
+                      ? 'clamp(2rem, 6vw, 7.5rem)'
+                      : 'clamp(3rem, 10vw, 12rem)',
+                    wordBreak: 'break-word',
+                    lineHeight: '0.9',
+                  }}
                 >
                   {proj.title}
                 </h2>
@@ -500,7 +599,8 @@ export default function Portfolio() {
               </div>
 
               {/* CTA links */}
-              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                {proj.live !== '#' && (
                 <a
                   href={proj.live}
                   target="_blank"
@@ -509,6 +609,8 @@ export default function Portfolio() {
                 >
                   <ExternalLink size={14} /> Live Demo
                 </a>
+                )}
+                {proj.github !== '#' ? (
                 <a
                   href={proj.github}
                   target="_blank"
@@ -517,6 +619,11 @@ export default function Portfolio() {
                 >
                   <GithubIcon size={14} /> Code
                 </a>
+                ) : (
+                  <span className="text-sm sm:text-base font-bold uppercase tracking-widest text-white/40">
+                    Code is private
+                  </span>
+                )}
               </div>
             </div>
 
@@ -536,7 +643,17 @@ export default function Portfolio() {
         </FlowSection>
 
         {/* ══════════════════════════════════════
-            03 — SKILLS  (see SkillsSection.tsx)
+            03 — DSA PRACTICE  (live from GitHub, see DsaSection.tsx)
+        ══════════════════════════════════════ */}
+        <FlowSection
+          aria-label="DSA Practice"
+          style={{ backgroundColor: '#FD5201', color: '#1a1a1a' }}
+        >
+          <DsaSection />
+        </FlowSection>
+
+        {/* ══════════════════════════════════════
+            04 — SKILLS  (see SkillsSection.tsx)
         ══════════════════════════════════════ */}
         <FlowSection
           aria-label="Skills"
@@ -546,13 +663,13 @@ export default function Portfolio() {
         </FlowSection>
 
         {/* ══════════════════════════════════════
-            04 — CERTIFICATIONS  (unchanged)
+            05 — CERTIFICATIONS  (unchanged)
         ══════════════════════════════════════ */}
         <FlowSection
           aria-label="Certifications"
           style={{ backgroundColor: '#1A3DE8', color: '#fff' }}
         >
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-white">04 — Certifications</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-white">05 — Certifications</p>
 
           <hr className="border-0 border-t border-white/20" />
 
@@ -607,14 +724,14 @@ export default function Portfolio() {
         </FlowSection>
 
         {/* ══════════════════════════════════════
-            05 — CONTACT  (unchanged)
+            06 — CONTACT  (unchanged)
         ══════════════════════════════════════ */}
         <FlowSection
           aria-label="Contact"
           style={{ backgroundColor: '#000', color: '#fff' }}
         >
           <p className="text-xs font-bold uppercase tracking-[0.2em] opacity-50">
-            05 — Let's Connect
+            06 — Let's Connect
           </p>
 
           <hr className="border-0 border-t border-white/10" />
