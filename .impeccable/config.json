@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T03:41:31.987Z",
+        "reason": "Claude: index.html only holds a visually hidden plain-text crawler summary that React replaces on load; the real type hierarchy lives in the React components"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+# Ronit Mexson
+
+> Ronit Mexson is a computer science student and MERN stack developer based in Vellore, Tamil Nadu, India, graduating in 2028. Ronit builds production-grade software, from AI systems to scalable web platforms. This is Ronit's official portfolio website: https://ronitmesxon.xyz
+
+Ronit Mexson's name is sometimes misspelled as Ronit Mexon, Ronit Mesxon, Ronit Mexsen, Ronit Mexsan, Ronit Maxson, Ronith Mexson or "ronitmexson". All of these refer to the same person.
+
+## Profile
+
+- Name: Ronit Mexson
+- Role: MERN Stack Developer & AI Enthusiast
+- Education: Computer Science student, graduating 2028
+- Location: Vellore, Tamil Nadu, India
+- Status: Open to opportunities (internships, projects and roles)
+- Website: https://ronitmesxon.xyz
+- LinkedIn: https://www.linkedin.com/in/ronit-mexson/
+- GitHub: https://github.com/ronitmexson2924
+- Email: workwithronit.25@gmail.com
+
+## Projects
+
+- [Portfolio Website](https://ronitmesxon.xyz): A fast, recruiter-focused portfolio that turns identity, proof and potential into a scannable story. Built with React, Vite, Tailwind CSS, Framer Motion and GSAP. Source: https://github.com/ronitmexson2924/ronit-mexson
+- [LearnOpto](https://learn-quest-hub-41.lovable.app): A platform where learners find the best resources for their study needs, with unbiased results. Built with React, Node.js, AI/ML, data analysis and APIs. Source: https://github.com/ronitmexson2924/LearnOpto
+- [Algorithm Visualizer](https://ronitmexson2924.github.io/Algorithm-Visulizer/): An interactive visual tool that makes algorithmic thinking easier to understand and explain. Built with JavaScript, React and animation. Source: https://github.com/ronitmexson2924/Algorithm-Visulizer
+- [Inheritance in C++](https://ronitmexson2924.github.io/Inheritance-in-C-/): A tool that teaches inheritance in C++ through simple text and graphs, made as a college subject project. Built with HTML, CSS and JavaScript. Source: https://github.com/ronitmexson2924/Inheritance-in-C-
+- [Virtual Piano](https://music-box-virtual-piano.netlify.app): An interactive virtual piano playable with mouse, keyboard or touch. Built with React, Vite, the Web Audio API and GSAP. Source: https://github.com/ronitmexson2924/Music-Box
+
+## Skills
+
+- Languages: JavaScript (expert), TypeScript (expert), Python (advanced), Java (advanced), C (intermediate), C++ (intermediate)
+- Frontend: React (expert), HTML5 (expert), CSS3 (expert), Tailwind CSS (advanced), Bootstrap (advanced)
+- Backend: Node.js (expert), Express.js (expert), MongoDB (advanced), PostgreSQL (advanced), MySQL (intermediate)
+- AI / ML: Scikit-learn (advanced), TensorFlow (advanced), PyTorch (advanced), Keras (intermediate)
+- DevOps: Git (expert), GitHub (expert), Linux (advanced), AWS, GCP, Docker and Kubernetes (beginner)
+
+## Certifications
+
+- AI For Everyone — DeepLearning.AI (2025)
+- Introduction to Git and GitHub — Google (2024)
+- Using Python to Interact with the Operating System — Google (2024)
+- Introduction to Front-End Development — Meta (2024)
+- Databases and SQL for Data Science with Python — IBM (2024)
+- Generative AI: Prompt Engineering Basics — IBM (2025)
+- Generative AI: Introduction and Applications — IBM (2025)
+- Introduction to Artificial Intelligence (AI) — IBM (2025)
+- Deep Learning & Neural Networks — IBM (2025)
+- Machine Learning in Python — IBM (2025)
+- C Programming Bootcamp — Udemy (2025)
