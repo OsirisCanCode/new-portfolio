@@ -75,7 +75,7 @@ const projects: Project[] = [
       'A statically typed programming language built on "safety by removal": no null pointers, no pointer arithmetic, immutable by default. Handwritten lexer, parser, type checker, interpreter and C99 transpiler, with a web playground.',
     tech: ['Python', 'Compilers', 'C99', 'JavaScript'],
     github: 'https://github.com/ronitmexson2924/C--',
-    live: 'https://cmm-lang.ronitmexson9.workers.dev',
+    live: 'https://cmm.ronitmesxon.xyz',
     image: '/projects/c-minus-minus.png',
     accent: '#38bdf8',
   },
