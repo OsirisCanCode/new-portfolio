@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import FlowArt, { FlowSection } from '../components/ui/story-scroll.tsx';
 import {
   Mail,
-  ExternalLink,
   Code2,
   BrainCircuit,
   Monitor,
@@ -12,6 +11,7 @@ import {
 import heroImg from '../assets/hero.png';
 import SkillsSection from './SkillsSection';
 import DsaSection from './DsaSection';
+import ProjectsSection, { type Project } from './ProjectsSection';
 
 const GithubIcon = ({ size = 24 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -29,17 +29,6 @@ const LinkedinIcon = ({ size = 24 }: { size?: number }) => (
 // DATA
 // ─────────────────────────────────────────────────────────────────
 
-interface Project {
-  id: number;
-  shortTitle: string;
-  title: string;
-  description: string;
-  tech: string[];
-  github: string;   // '#' when the code is private
-  live: string;     // '#' when there is no live demo
-  image?: string;   // screenshot, for sites that can't be embedded
-  accent: string;
-}
 
 const projects: Project[] = [
   {
@@ -63,6 +52,7 @@ const projects: Project[] = [
     tech: ['React', 'Vite', 'Tailwind', 'Framer Motion', 'GSAP'],
     github: 'https://github.com/ronitmexson2924/ronit-mexson',
     live: 'https://ronitmesxon.xyz',
+    image: '/og-image.png',
     accent: '#FD5201',
   },
   {
@@ -170,157 +160,10 @@ const socials = [
 // ─────────────────────────────────────────────────────────────────
 
 export default function Portfolio() {
-  const [activeProject, setActiveProject] = useState(0);
   const [previewCert, setPreviewCert] = useState<Cert | null>(null);
-  const proj = projects[activeProject];
-
-  // ── Shared squared preview window content ─────────────────────────────────
-  // Rendered inside a flex-column square container; used on both desktop
-  // (right column) and mobile (inline, after tech tags).
-  const previewWindowInner = (
-    <>
-      {/* Browser chrome bar */}
-      <div
-        style={{
-          display:        'flex',
-          alignItems:     'center',
-          gap:             6,
-          padding:        '7px 10px',
-          borderBottom:   '1px solid rgba(255,255,255,0.09)',
-          background:     'rgba(255,255,255,0.05)',
-          flexShrink:      0,
-        }}
-      >
-        {/* Traffic-light dots */}
-        {['rgba(255,95,86,0.75)', 'rgba(255,189,68,0.75)', 'rgba(40,200,100,0.75)'].map((bg) => (
-          <span
-            key={bg}
-            style={{ width: 8, height: 8, borderRadius: '50%', background: bg, display: 'block', flexShrink: 0 }}
-          />
-        ))}
-        {/* Address bar */}
-        <div
-          style={{
-            flex:          1,
-            marginLeft:    4,
-            background:    'rgba(255,255,255,0.07)',
-            border:        '1px solid rgba(255,255,255,0.1)',
-            borderRadius:   4,
-            padding:       '3px 8px',
-            overflow:      'hidden',
-          }}
-        >
-          <span
-            style={{
-              fontSize:      9,
-              color:         'rgba(255,255,255,0.4)',
-              overflow:      'hidden',
-              textOverflow:  'ellipsis',
-              whiteSpace:    'nowrap',
-              display:       'block',
-            }}
-          >
-            {proj.live === '#' ? 'No live demo available' : proj.live.replace(/^https?:\/\//, '')}
-          </span>
-        </div>
-        {proj.live !== '#' && (
-          <a
-            href={proj.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Open in new tab"
-            style={{ color: 'rgba(255,255,255,0.35)', flexShrink: 0, display: 'flex', alignItems: 'center' }}
-          >
-            <ExternalLink size={11} />
-          </a>
-        )}
-      </div>
-
-      {/* Preview viewport — fills remaining square height */}
-      {proj.live !== '#' ? (
-        <div style={{ flex: 1, position: 'relative', overflow: 'hidden', background: '#0d0d0d' }}>
-          {/*
-            The iframe is 200% × 200% of the container, then scaled 0.5 via
-            transform so it fills the container exactly at half resolution.
-            `position: absolute` + top/left:0 ensures the height percentage
-            is relative to the positioned parent, not the flex item.
-          */}
-          {proj.image ? (
-            <img
-              key={proj.id}
-              src={proj.image}
-              alt={`${proj.title} homepage`}
-              loading="lazy"
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}
-            />
-          ) : (
-          <iframe
-            key={proj.id}
-            src={proj.live}
-            title={`Preview — ${proj.title}`}
-            loading="lazy"
-            style={{
-              position:        'absolute',
-              top:              0,
-              left:             0,
-              width:           '200%',
-              height:          '200%',
-              border:          'none',
-              transform:        'scale(0.5)',
-              transformOrigin: 'top left',
-              pointerEvents:   'none',
-            }}
-          />
-          )}
-          {/* Bottom fade */}
-          <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 28, background: 'linear-gradient(to top, #111, transparent)', pointerEvents: 'none' }} />
-          {/* Accent tint */}
-          <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(135deg, ${proj.accent}18 0%, transparent 60%)`, pointerEvents: 'none' }} />
-        </div>
-      ) : (
-        <div
-          style={{
-            flex:           1,
-            display:        'flex',
-            flexDirection:  'column',
-            alignItems:     'center',
-            justifyContent: 'center',
-            gap:             8,
-            color:          'rgba(255,255,255,0.18)',
-            background:     'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.015) 10px, rgba(255,255,255,0.015) 20px)',
-          }}
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.5 }}>
-            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
-          </svg>
-          <span style={{ fontSize: 9, textTransform: 'uppercase', letterSpacing: '0.18em', fontWeight: 700 }}>
-            No live demo
-          </span>
-        </div>
-      )}
-    </>
-  );
-
-  // Shared outer box styles for the squared window
-  const squareBoxStyle: React.CSSProperties = {
-    display:        'flex',
-    flexDirection:  'column',
-    borderRadius:    10,
-    overflow:       'hidden',
-    border:         '1px solid rgba(255,255,255,0.14)',
-    boxShadow:      '0 16px 48px rgba(0,0,0,0.5)',
-    background:     '#111',
-    aspectRatio:    '1',   // makes the box perfectly square
-  };
 
   return (
     <>
-      <style>{`
-        @keyframes projectEnter {
-          from { opacity: 0; transform: translateY(8px); }
-          to   { opacity: 1; transform: translateY(0px); }
-        }
-      `}</style>
       <FlowArt aria-label="Ronit Mexson — Portfolio">
 
         {/* ══════════════════════════════════════
@@ -469,144 +312,13 @@ export default function Portfolio() {
         </FlowSection>
 
         {/* ══════════════════════════════════════
-            02 — PROJECTS
-            Desktop/tablet: left column (title, desc, tech, CTAs) +
-                            right column (squared preview window)
-            Mobile:         stacked — title → desc → tech → square
-                            preview → CTAs
+            02 — PROJECTS  (all at once, see ProjectsSection.tsx)
         ══════════════════════════════════════ */}
         <FlowSection
           aria-label="Projects"
           style={{ backgroundColor: '#000', color: '#fff' }}
         >
-          <div className="flex flex-col justify-between h-full flex-1 w-full gap-8 py-[2vh] sm:py-[4vh]">
-            <p className="text-base sm:text-xl lg:text-2xl font-bold uppercase tracking-[0.2em] text-white">02 — Projects</p>
-
-            <hr className="border-0 border-t border-white/10" />
-
-            {/* Tab bar */}
-            <div className="flex border-b border-white/10 overflow-x-auto">
-            {projects.map((p, i) => (
-              <button
-                key={p.id}
-                onClick={() => setActiveProject(i)}
-                style={activeProject === i ? { borderBottomColor: p.accent } : {}}
-                className={[
-                  'px-[2.5vw] py-4 text-base sm:text-xl lg:text-2xl font-bold uppercase tracking-widest whitespace-nowrap',
-                  'border-b-2 -mb-px transition-all duration-200',
-                  activeProject === i
-                    ? 'text-white'
-                    : 'border-transparent text-white/30 hover:text-white/70',
-                ].join(' ')}
-              >
-                {p.shortTitle}
-              </button>
-            ))}
-          </div>
-
-          {/* ── Main row: content left, preview right ───────────────────── */}
-          <div className="flex flex-col sm:flex-row sm:items-start sm:gap-8 lg:gap-12">
-
-            {/* Left column — grows to fill available width */}
-            <div className="flex flex-col gap-5 flex-1 min-w-0">
-
-              {/* Project header */}
-              <div>
-                <div className="flex items-center gap-2.5 mb-3">
-                  <span
-                    className="w-2.5 h-2.5 shrink-0"
-                    style={{ backgroundColor: proj.accent }}
-                  />
-                  <p className="text-sm sm:text-base lg:text-xl font-bold uppercase tracking-widest text-white/50">
-                    {String(proj.id).padStart(2, '0')} — Project
-                  </p>
-                </div>
-                <h2
-                  className="font-bold leading-[0.88] uppercase tracking-tight"
-                  style={{
-                    // Long names step down so whole words fit instead of breaking mid-word.
-                    fontSize: Math.max(...proj.title.split(/\s+/).map((w) => w.length)) >= 12 || proj.title.length > 24
-                      ? 'clamp(2rem, 6vw, 7.5rem)'
-                      : 'clamp(3rem, 10vw, 12rem)',
-                    wordBreak: 'break-word',
-                    lineHeight: '0.9',
-                  }}
-                >
-                  {proj.title}
-                </h2>
-              </div>
-
-              {/* Description */}
-              <p
-                className="leading-relaxed text-white/70"
-                style={{ fontSize: 'clamp(1.2rem, 2vw, 1.8rem)', maxWidth: '55ch', lineHeight: '1.6' }}
-              >
-                {proj.description}
-              </p>
-
-              {/* Tech tags */}
-              <div className="flex flex-wrap gap-2">
-                {proj.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="text-sm sm:text-base lg:text-lg font-bold uppercase tracking-widest px-4 py-2 border border-white/20 text-white/80"
-                    style={{ background: 'rgba(255,255,255,0.06)' }}
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-
-              {/* ── Mobile-only squared preview (below tech tags) ────────── */}
-              {/* Hidden on sm+ because desktop shows it in the right column  */}
-              <div className="sm:hidden" style={{ maxWidth: 300 }}>
-                <div style={{ ...squareBoxStyle, boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }}>
-                  {previewWindowInner}
-                </div>
-              </div>
-
-              {/* CTA links */}
-              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                {proj.live !== '#' && (
-                <a
-                  href={proj.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-3 bg-white text-black text-base sm:text-lg lg:text-xl font-bold uppercase tracking-widest px-8 py-4 hover:bg-gray-200 transition-colors w-full sm:w-auto"
-                >
-                  <ExternalLink size={14} /> Live Demo
-                </a>
-                )}
-                {proj.github !== '#' ? (
-                <a
-                  href={proj.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-3 border border-white/30 text-white text-base sm:text-lg lg:text-xl font-bold uppercase tracking-widest px-8 py-4 hover:bg-white/10 hover:border-white/60 transition-colors w-full sm:w-auto"
-                >
-                  <GithubIcon size={14} /> Code
-                </a>
-                ) : (
-                  <span className="text-sm sm:text-base font-bold uppercase tracking-widest text-white/40">
-                    Code is private
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {/* ── Desktop / tablet squared preview (right column) ─────────── */}
-            {/* Hidden on mobile; the inline version above handles that case    */}
-            <div
-              className="hidden sm:block shrink-0 self-start"
-              style={{ width: 'clamp(190px, 21vw, 260px)' }}
-            >
-              <div style={squareBoxStyle}>
-                {previewWindowInner}
-              </div>
-            </div>
-
-          </div>
-          </div>
+          <ProjectsSection projects={projects} />
         </FlowSection>
 
         {/* ══════════════════════════════════════
@@ -614,7 +326,7 @@ export default function Portfolio() {
         ══════════════════════════════════════ */}
         <FlowSection
           aria-label="DSA Practice"
-          style={{ backgroundColor: '#FD5201', color: '#1a1a1a' }}
+          style={{ backgroundColor: '#000', color: '#fff', borderTop: '1px solid rgba(255,255,255,0.14)' }}
         >
           <DsaSection />
         </FlowSection>
