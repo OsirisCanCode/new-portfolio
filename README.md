@@ -41,7 +41,7 @@ To run this project locally:
 
 1. **Clone the repository** (if you haven't already):
    ```bash
-   git clone https://github.com/ronitmexson2924/new-portfolio.git
+   git clone https://github.com/OsirisCanCode/new-portfolio.git
    cd new-portfolio-website
    ```
 
@@ -74,7 +74,7 @@ The app uses Tailwind's standard breakpoints alongside custom fluid typography:
 
 **Ronit Mexson**  
 *MERN Stack Developer & AI Enthusiast*
-- GitHub: [@ronitmexson2924](https://github.com/ronitmexson2924)
+- GitHub: [@OsirisCanCode](https://github.com/OsirisCanCode)
 - LinkedIn: [Ronit Mexson](https://www.linkedin.com/in/ronit-mexson/)
 
 ---

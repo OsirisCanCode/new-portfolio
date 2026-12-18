@@ -3,7 +3,7 @@
 // A problem counts as solved once its folder holds at least one .cpp file;
 // files directly inside a topic folder (e.g. an empty main.cpp) are ignored.
 
-export const DSA_OWNER = 'ronitmexson2924';
+export const DSA_OWNER = 'OsirisCanCode';
 export const DSA_REPO = 'DSA-in-Cpp';
 export const DSA_REPO_URL = `https://github.com/${DSA_OWNER}/${DSA_REPO}`;
 

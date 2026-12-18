@@ -50,7 +50,7 @@ const projects: Project[] = [
     description:
       'A fast, recruiter-focused portfolio that turns identity, proof, and potential into a scannable story.',
     tech: ['React', 'Vite', 'Tailwind', 'Framer Motion', 'GSAP'],
-    github: 'https://github.com/ronitmexson2924/ronit-mexson',
+    github: 'https://github.com/OsirisCanCode/ronit-mexson',
     live: 'https://ronitmesxon.xyz',
     image: '/og-image.png',
     accent: '#FD5201',
@@ -62,7 +62,7 @@ const projects: Project[] = [
     description:
       'A platform where a learner can find the optimum resources for his/her study needs. The outputs are totally unbiased.',
     tech: ['React', 'Node', 'AI/ML', 'Data Analysis', 'API'],
-    github: 'https://github.com/ronitmexson2924/LearnOpto',
+    github: 'https://github.com/OsirisCanCode/LearnOpto',
     live: 'https://learnopto.site',
     image: '/projects/learnopto.webp',
     accent: '#34d399',
@@ -74,7 +74,7 @@ const projects: Project[] = [
     description:
       'A statically typed programming language built on "safety by removal": no null pointers, no pointer arithmetic, immutable by default. Handwritten lexer, parser, type checker, interpreter and C99 transpiler, with a web playground.',
     tech: ['Python', 'Compilers', 'C99', 'JavaScript'],
-    github: 'https://github.com/ronitmexson2924/C--',
+    github: 'https://github.com/OsirisCanCode/C--',
     live: 'https://cmm.ronitmesxon.xyz',
     image: '/projects/c-minus-minus.webp',
     accent: '#38bdf8',
@@ -86,7 +86,7 @@ const projects: Project[] = [
     description:
       'A Claude skill that turns your syllabus, notes and past papers into a study plan: it ranks important topics, explains them simply, suggests resources and videos, then quizzes you and tracks your progress.',
     tech: ['Claude Skills', 'Python', 'Prompt Engineering', 'AI Agents'],
-    github: 'https://github.com/ronitmexson2924/exam-coach-skill',
+    github: 'https://github.com/OsirisCanCode/exam-coach-skill',
     live: '#',
     accent: '#D97757',
   },
@@ -97,7 +97,7 @@ const projects: Project[] = [
     description:
       'An explainable, adaptive tutor for data structures and algorithms. It models what you know and how you learn, shapes each explanation to fit, and shows why it made every decision.',
     tech: ['Python', 'FastAPI', 'PostgreSQL', 'Next.js', 'TypeScript'],
-    github: 'https://github.com/ronitmexson2924/xai-project',
+    github: 'https://github.com/OsirisCanCode/xai-project',
     live: '#',
     accent: '#facc15',
   },
@@ -108,7 +108,7 @@ const projects: Project[] = [
     description:
       'A cloud-native personality analysis platform that turns assessment answers into trait networks, with graph analytics, personality tracking over time and explainable recommendations.',
     tech: ['Python', 'Flask', 'NetworkX', 'React', 'AWS Serverless'],
-    github: 'https://github.com/ronitmexson2924/graph-based-psychometric-analysis',
+    github: 'https://github.com/OsirisCanCode/graph-based-psychometric-analysis',
     live: '#',
     accent: '#fb923c',
   },
@@ -152,7 +152,7 @@ const certifications: Cert[] = [
 const socials = [
   { label: 'Email', href: 'mailto:workwithronit.25@gmail.com', displayHref: 'workwithronit.25@gmail.com', Icon: Mail },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ronit-mexson/', displayHref: 'linkedin.com/in/ronit-mexson', Icon: LinkedinIcon },
-  { label: 'GitHub', href: 'https://github.com/ronitmexson2924', displayHref: 'github.com/ronitmexson2924', Icon: GithubIcon },
+  { label: 'GitHub', href: 'https://github.com/OsirisCanCode', displayHref: 'github.com/OsirisCanCode', Icon: GithubIcon },
 ];
 
 // ─────────────────────────────────────────────────────────────────
