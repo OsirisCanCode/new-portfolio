@@ -49,8 +49,8 @@ const projects: Project[] = [
     title: 'Portfolio Website',
     description:
       'A fast, recruiter-focused portfolio that turns identity, proof, and potential into a scannable story.',
-    tech: ['React', 'Vite', 'Tailwind', 'Framer Motion', 'GSAP'],
-    github: 'https://github.com/OsirisCanCode/ronit-mexson',
+    tech: ['React', 'TypeScript', 'Vite', 'Tailwind', 'GSAP'],
+    github: 'https://github.com/OsirisCanCode/new-portfolio',
     live: 'https://ronitmesxon.xyz',
     image: '/og-image.png',
     accent: '#FD5201',
