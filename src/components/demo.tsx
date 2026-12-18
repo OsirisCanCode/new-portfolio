@@ -40,7 +40,7 @@ const projects: Project[] = [
     tech: ['Next.js', 'React', 'TypeScript', 'Express', 'Prisma', 'PostgreSQL'],
     github: '#',
     live: 'https://skillmantle.com',
-    image: '/projects/skillmantle.png',
+    image: '/projects/skillmantle.webp',
     accent: '#7C5CFF',
   },
   {
@@ -64,7 +64,7 @@ const projects: Project[] = [
     tech: ['React', 'Node', 'AI/ML', 'Data Analysis', 'API'],
     github: 'https://github.com/ronitmexson2924/LearnOpto',
     live: 'https://learnopto.site',
-    image: '/projects/learnopto.png',
+    image: '/projects/learnopto.webp',
     accent: '#34d399',
   },
   {
@@ -76,7 +76,7 @@ const projects: Project[] = [
     tech: ['Python', 'Compilers', 'C99', 'JavaScript'],
     github: 'https://github.com/ronitmexson2924/C--',
     live: 'https://cmm.ronitmesxon.xyz',
-    image: '/projects/c-minus-minus.png',
+    image: '/projects/c-minus-minus.webp',
     accent: '#38bdf8',
   },
   {
